@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #13343b; }
+body { font-family: Inter, "Noto Color Emoji", sans-serif; color: #fff; }
+#bg { position: absolute; inset: 0; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+#stage { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 110px 120px; text-align: center; }
+.el { will-change: transform, opacity; }
+.t-xl { font-size: 128px; font-weight: 900; line-height: 1.02; letter-spacing: -4px; }
+.t-l { font-size: 96px; font-weight: 800; line-height: 1.08; letter-spacing: -2.5px; }
+.t-m { font-size: 64px; font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
+.t-s { font-size: 46px; font-weight: 600; line-height: 1.3; opacity: .85; }
+.gold { color: #F5B82E; }
+.gold-grad { background: linear-gradient(135deg, #FFE08A, #F5B82E 50%, #D48A0C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { display: inline-block; background: #ff6b4a; color: #fff; font-size: 44px; font-weight: 800; padding: 16px 34px; border-radius: 18px; letter-spacing: 1px; }
+.chip.gold-bg { background: #F5B82E; color: #13343b; }
+.card { background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.14); border-radius: 36px; padding: 44px 50px; width: 100%; text-align: left; }
+.card .bad { color: #ff8a73; } .card .good { color: #7ee0a1; }
+.strike { position: relative; display: inline-block; white-space: nowrap; }
+.strike::after { content: ""; position: absolute; left: -2%; top: 52%; height: 10px; width: var(--w, 0%); background: #ff6b4a; border-radius: 6px; }
+.gap { height: 40px; } .gap-s { height: 22px; }
+#bar { position: absolute; left: 110px; right: 110px; bottom: 360px; height: 10px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE08A, #F5B82E); }
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="stage"></div>
+<div id="bar"><i></i></div>
+<script>
+// Moteur : window.VIDEO = { duration, scenes:[{start,end,html}] } ; render(t) place chaque élément selon le temps t (secondes).
+const ease = {
+  out: x => 1 - Math.pow(1 - x, 3),
+  back: x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+  inOut: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+};
+const clamp = x => Math.max(0, Math.min(1, x));
+function setup(video) {
+  window.VIDEO = video;
+  const bg = document.getElementById('bg');
+  bg.innerHTML = [['#F5B82E', 700, -150, 200], ['#ff6b4a', 600, 600, 1300], ['#1f6f6a', 800, -200, 1100]]
+    .map(([c, s, x, y], i) => `<div class="blob" id="b${i}" style="background:${c};width:${s}px;height:${s}px;left:${x}px;top:${y}px"></div>`).join('');
+  const st = document.getElementById('stage');
+  st.innerHTML = video.scenes.map((s, i) => `<div class="scene" id="s${i}">${s.html}</div>`).join('');
+}
+// Attributs d'animation sur chaque .el : data-in (pop|up|left|right|fade|zoom), data-d (délai en s), data-dur
+function render(t) {
+  const V = window.VIDEO;
+  [[0, 90, 60, 7], [1, -80, 70, 9], [2, 60, -90, 11]].forEach(([i, ax, ay, p]) => {
+    const b = document.getElementById('b' + i);
+    b.style.transform = `translate(${Math.sin(t / p * 6.28) * ax}px, ${Math.cos(t / p * 6.28) * ay}px)`;
+  });
+  document.querySelector('#bar i').style.width = (clamp(t / V.duration) * 100) + '%';
+  V.scenes.forEach((s, i) => {
+    const el = document.getElementById('s' + i);
+    const visible = t >= s.start - 0.01 && t < s.end;
+    el.style.display = visible ? 'flex' : 'none';
+    if (!visible) return;
+    const lt = t - s.start;
+    const outP = clamp((t - (s.end - 0.35)) / 0.35);
+    el.style.opacity = s.last ? 1 : 1 - ease.out(outP);
+    el.style.transform = s.last ? '' : `translateY(${-60 * ease.out(outP)}px)`;
+    el.querySelectorAll('.el').forEach(e => {
+      const d = parseFloat(e.dataset.d || 0), dur = parseFloat(e.dataset.dur || .55);
+      const p = clamp((lt - d) / dur), kind = e.dataset.in || 'up';
+      let tr = '', op = ease.out(p);
+      if (kind === 'up') tr = `translateY(${(1 - ease.out(p)) * 90}px)`;
+      if (kind === 'left') tr = `translateX(${(1 - ease.out(p)) * -160}px)`;
+      if (kind === 'right') tr = `translateX(${(1 - ease.out(p)) * 160}px)`;
+      if (kind === 'pop') tr = `scale(${0.3 + 0.7 * ease.back(p)})`;
+      if (kind === 'zoom') { tr = `scale(${2.2 - 1.2 * ease.out(p)})`; }
+      if (kind === 'fade') tr = '';
+      e.style.opacity = op; e.style.transform = tr;
+      if (e.dataset.count) {
+        const [a, b] = e.dataset.count.split(',').map(Number);
+        e.querySelector('b').textContent = Math.round(a + (b - a) * ease.inOut(p));
+      }
+      if (e.classList.contains('strike')) e.style.setProperty('--w', (ease.out(clamp((lt - d - .5) / .4)) * 104) + '%');
+      if (e.dataset.pulse) {
+        const k = Math.max(0, lt - d - dur);
+        e.style.transform = tr + ` scale(${1 + 0.04 * Math.sin(k * 6)})`;
+      }
+    });
+  });
+}
+</script>
+</body></html>
