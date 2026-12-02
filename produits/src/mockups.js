@@ -4,9 +4,9 @@ const shots = process.env.SHOTS;
 const items = [
   { out: 'cv.png', bg: '#1b2a4a', accent: '#f08a24', title: 'Le CV qui décroche des entretiens', sub: 'Guide 12 pages + 2 modèles de CV + lettre de motivation', pages: ['guide-cv-8', 'guide-cv-1', 'guide-cv-9'], badge: 'PDF · Téléchargement immédiat' },
   { out: 'vinted-partie-1.png', bg: '#0f4c4a', accent: '#ff6b4a', title: 'Achat-revente Vinted · Partie 1', sub: 'La méthode débutant : sourcing, marge, photos, annonces', pages: ['guide-vinted-5', 'guide-vinted-1', 'guide-vinted-8'], badge: 'PDF 13 pages · Débutant' },
-  { out: 'vinted-partie-2.png', bg: '#13343b', accent: '#ff6b4a', title: 'Passer en Vinted Pro · Partie 2', sub: 'Micro-entreprise, compte pro, obligations, compta, plan 90 jours', pages: ['guide-vinted-pro-5', 'guide-vinted-pro-1', 'guide-vinted-pro-8'], badge: 'PDF 10 pages · Pour ceux qui vendent déjà' },
-  { out: 'pack-vinted.png', bg: '#0f4c4a', accent: '#ff6b4a', title: 'Pack Vinted : Partie 1 + Partie 2', sub: 'De la première vente au compte pro', pages: ['guide-vinted-1', 'guide-vinted-pro-1'], badge: '2 guides PDF · 23 pages' },
-  { out: 'pack-complet.png', bg: '#1b2a4a', accent: '#f08a24', title: 'Pack complet : CV + Vinted 1 & 2', sub: 'Trouver un job ET lancer ton business de revente', pages: ['guide-cv-1', 'guide-vinted-pro-1', 'guide-vinted-1'], badge: '3 guides PDF · 35 pages' },
+  { out: 'vinted-partie-2.png', bg: '#13343b', accent: '#ff6b4a', title: 'Passer en Vinted Pro · Partie 2', sub: 'Micro-entreprise, compte pro, obligations, compta, plan 90 jours', pages: ['guide-vinted-pro-5', 'guide-vinted-pro-1', 'guide-vinted-pro-8'], badge: 'PDF 11 pages · Pour ceux qui vendent déjà' },
+  { out: 'pack-vinted.png', bg: '#0f4c4a', accent: '#ff6b4a', title: 'Pack Vinted : Partie 1 + Partie 2', sub: 'De la première vente au compte pro', pages: ['guide-vinted-1', 'guide-vinted-pro-1'], badge: '2 guides PDF · 24 pages' },
+  { out: 'pack-complet.png', bg: '#1b2a4a', accent: '#f08a24', title: 'Pack complet : CV + Vinted 1 & 2', sub: 'Trouver un job ET lancer ton business de revente', pages: ['guide-cv-1', 'guide-vinted-pro-1', 'guide-vinted-1'], badge: '3 guides PDF · 36 pages' },
 ];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 2000, height: 1500 } });

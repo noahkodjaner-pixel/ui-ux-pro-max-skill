@@ -6,7 +6,7 @@ Trois produits prêts à vendre :
 |---|---|---|
 | Guide CV + modèles (12 pages) | `Guide-CV-qui-decroche-des-entretiens.pdf` | 7 € (lancement 4,99 €) |
 | Guide achat-revente Vinted – Partie 1, débutant (13 pages) | `Guide-Achat-Revente-Vinted-Partie-1.pdf` | 12 € (lancement 7,99 €) |
-| Guide Vinted Pro – Partie 2, pour ceux qui vendent déjà (10 pages) | `Guide-Vinted-Pro-Partie-2.pdf` | 15 € |
+| Guide Vinted Pro – Partie 2, pour ceux qui vendent déjà, France + Belgique (11 pages) | `Guide-Vinted-Pro-Partie-2.pdf` | 15 € |
 | **Pack Vinted Partie 1 + 2** | les 2 PDF Vinted | 22 € |
 | **Pack complet (CV + Vinted 1 + 2)** | les 3 PDF | 27 € |
 
@@ -106,7 +106,7 @@ Tu as lancé ton achat-revente, tu vends chaque semaine et tu achètes pour reve
 
 ⚠️ Pour ceux qui ont déjà appliqué la Partie 1 et qui vendent régulièrement. Débutant ? Commence par la Partie 1.
 
-📄 CE QUE TU REÇOIS (PDF de 10 pages)
+📄 CE QUE TU REÇOIS (PDF de 11 pages)
 • Es-tu prêt pour le pro ? Le test en 6 questions
 • Particulier ou pro : ce qui change vraiment
 • Créer ta micro-entreprise pas à pas (gratuit, en ligne)
@@ -115,6 +115,7 @@ Tu as lancé ton achat-revente, tu vends chaque semaine et tu achètes pour reve
 • La compta simple : cotisations, registres, TVA
 • Passer à l'échelle : grossistes, organisation, chiffres à suivre
 • Plan de 90 jours + tableau de chiffre d'affaires
+• Bonus : les équivalents pour la Belgique 🇧🇪
 
 ℹ️ Informations générales, ne remplace pas un conseil juridique ou comptable.
 ⬇️ Produit numérique : téléchargement immédiat. 🔒 Usage personnel uniquement.
