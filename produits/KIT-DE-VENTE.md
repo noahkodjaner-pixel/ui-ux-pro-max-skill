@@ -10,7 +10,9 @@ Trois produits prêts à vendre :
 | **Pack Vinted Partie 1 + 2** | les 2 PDF Vinted | 22 € |
 | **Pack complet (CV + Vinted 1 + 2)** | les 3 PDF | 27 € |
 
-> 💡 La dernière page de la Partie 1 présente la Partie 2 et renvoie vers ta bio TikTok ou ta boutique. Chaque acheteur de la Partie 1 devient un acheteur potentiel de la Partie 2.
+> 💡 La dernière page de la Partie 1 présente la Partie 2, indique qu'elle est **payante (15 €, vendue séparément)** et donne le code promo **PARTIE2 (-30 %)**, réservé aux acheteurs de la Partie 1.
+>
+> **⚠️ À faire absolument :** crée ce code dans ta boutique (Payhip : *Coupons* ; Etsy : *Marketing → Codes promo*), sinon il ne marchera pas. Si tu changes le prix ou le code, modifie-les aussi dans `produits/src/guide-vinted.html` et relance `node produits/src/build.js`.
 
 Où vendre :
 - **Payhip** ou **Gumroad** : gratuit à l'ouverture, une commission par vente. Tu mets le lien dans ta bio TikTok.
@@ -85,7 +87,7 @@ Tu veux te lancer dans l'achat-revente de vêtements mais tu ne sais pas par où
 
 **Ajoute à la fin de la description :**
 ```
-➡️ Tu vends déjà régulièrement ? La Partie 2 « Passer en Vinted Pro » t'explique comment te mettre en règle et passer à l'échelle (disponible dans ma boutique).
+➡️ Tu vends déjà régulièrement ? La Partie 2 « Passer en Vinted Pro » (vendue séparément) t'explique comment te mettre en règle et passer à l'échelle. Code promo -30 % pour les acheteurs de la Partie 1, à l'intérieur du guide.
 ```
 
 **13 tags Etsy**
