@@ -1,7 +1,7 @@
 // Génère les PDF à partir des fichiers HTML : node produits/src/build.js
 const { chromium } = require('playwright');
 const path = require('path');
-const files = [['guide-cv.html', 'Guide-CV-qui-decroche-des-entretiens.pdf'], ['guide-vinted.html', 'Guide-Achat-Revente-Vinted.pdf']];
+const files = [['guide-cv.html', 'Guide-CV-qui-decroche-des-entretiens.pdf'], ['guide-vinted.html', 'Guide-Achat-Revente-Vinted-Partie-1.pdf'], ['guide-vinted-pro.html', 'Guide-Vinted-Pro-Partie-2.pdf']];
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
