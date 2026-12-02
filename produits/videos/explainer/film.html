@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo explicative « Le Filon » : chaque image est calculée par seek(t), sans minuterie ni transition CSS. -->
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b2328; }
+body { font-family: Inter, "Noto Color Emoji", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#world { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: -200px; background: radial-gradient(1200px 900px at 50% 35%, #174249 0%, #0f2f35 45%, #0a1f23 100%); }
+#grid { position: absolute; left: -540px; right: -540px; top: 900px; height: 1600px; transform-origin: 50% 0;
+  background-image: linear-gradient(rgba(245,184,46,.16) 2px, transparent 2px), linear-gradient(90deg, rgba(245,184,46,.16) 2px, transparent 2px);
+  background-size: 120px 120px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent); }
+.light { position: absolute; border-radius: 50%; filter: blur(140px); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 42%; }
+.scene { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 40%; }
+.a { position: absolute; transform-style: preserve-3d; will-change: transform, opacity, filter; }
+.ctr { left: 0; right: 0; text-align: center; }
+.h1 { font-size: 150px; font-weight: 900; letter-spacing: -6px; line-height: .95; }
+.h2 { font-size: 104px; font-weight: 900; letter-spacing: -4px; line-height: 1; }
+.h3 { font-size: 64px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; }
+.goldtxt { background: linear-gradient(135deg, #FFE7A1 0%, #F5B82E 45%, #D48A0C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.coral { color: #ff7a5c; }
+.outline { color: transparent; -webkit-text-stroke: 4px rgba(245,184,46,.55); }
+.page { border-radius: 18px; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.08); background: #fff; }
+.page img { display: block; width: 100%; }
+.chip { display: inline-flex; align-items: center; gap: 18px; padding: 22px 34px; border-radius: 26px; font-size: 44px; font-weight: 800; white-space: nowrap;
+  background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.chip.gold { background: linear-gradient(135deg, #FFE08A, #F5B82E 60%, #E19A14); color: #13343b; border: none; }
+.chip.coral { background: #ff6b4a; color: #fff; border: none; }
+.chip .ic { font-size: 46px; }
+.tag { display: inline-block; padding: 14px 28px; border-radius: 999px; background: #ff6b4a; font-size: 40px; font-weight: 900; letter-spacing: 3px; }
+.price { font-size: 120px; font-weight: 900; letter-spacing: -4px; }
+#wipe { position: absolute; top: -400px; bottom: -400px; width: 1500px; left: 0; background: linear-gradient(90deg, #D48A0C, #F5B82E 30%, #FFE08A 50%, #F5B82E 70%, #D48A0C); transform: skewX(-18deg); display: none; }
+#wipe2 { position: absolute; top: -400px; bottom: -400px; width: 1500px; left: 0; background: #0b2328; transform: skewX(-18deg); display: none; }
+#caps { position: absolute; left: 70px; right: 70px; top: 1395px; height: 170px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 22px; }
+#caps span { font-size: 66px; font-weight: 900; letter-spacing: -1px; color: #fff; display: inline-block;
+  text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,0,0,.6); -webkit-text-stroke: 2px rgba(0,0,0,.25); }
+#caps span.on { color: #F5B82E; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#bar { position: absolute; left: 70px; right: 70px; top: 120px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+#bar i { display: block; height: 100%; background: linear-gradient(90deg, #FFE08A, #F5B82E); }
+</style></head>
+<body>
+<div id="world">
+  <div id="bg"></div>
+  <div id="grid"></div>
+  <div class="light" id="L1" style="width:900px;height:900px;background:#F5B82E;opacity:.22"></div>
+  <div class="light" id="L2" style="width:800px;height:800px;background:#ff6b4a;opacity:.16"></div>
+  <div id="cam"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="caps"></div>
+  <div id="bar"><i></i></div>
+  <div id="wipe"></div><div id="wipe2"></div>
+  <div id="flash"></div>
+</div>
+<script>
+// ---------- outils ----------
+const E = {
+  lin: x => x,
+  out: x => 1 - Math.pow(1 - x, 3),
+  out5: x => 1 - Math.pow(1 - x, 5),
+  in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+  el: x => x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI / 3)) + 1,
+};
+const C = x => Math.max(0, Math.min(1, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const DEF = { x: 0, y: 0, z: 0, s: 1, sx: 1, r: 0, rx: 0, ry: 0, o: 1, b: 0 };
+// Échantillonne les images-clés [[t, {props}, ease], ...] au temps t (temps local de la scène)
+function sample(kf, t) {
+  const st = Object.assign({}, DEF, kf[0][1]);
+  for (let i = 1; i < kf.length; i++) {
+    const [t1, p1, e] = kf[i], t0 = kf[i - 1][0];
+    if (t <= t0) break;
+    const k = (E[e || 'out'])(C((t - t0) / Math.max(1e-6, t1 - t0)));
+    const prev = Object.assign({}, st);
+    for (const key in p1) st[key] = lerp(prev[key], p1[key], k);
+  }
+  return st;
+}
+function apply(el, st, extra) {
+  el.style.opacity = st.o;
+  el.style.transform = `translate3d(${st.x}px,${st.y}px,${st.z}px) rotateX(${st.rx}deg) rotateY(${st.ry}deg) rotateZ(${st.r}deg) scale(${st.s * st.sx},${st.s})` + (extra || '');
+  el.style.filter = st.b > 0.05 ? `blur(${st.b}px)` : 'none';
+}
+// ---------- moteur ----------
+let FILM;
+function setup(film) {
+  FILM = film;
+  document.getElementById('cam').innerHTML = film.scenes.map((s, i) =>
+    `<div class="scene" id="sc${i}">${s.els.map((e, j) => `<div class="a ${e.cls || ''}" id="e${i}_${j}" style="${e.style || ''}">${e.html}</div>`).join('')}</div>`).join('');
+}
+function seek(t) {
+  const F = FILM;
+  // fond vivant
+  document.getElementById('L1').style.transform = `translate(${-150 + Math.sin(t * .5) * 260}px, ${80 + Math.cos(t * .4) * 200}px)`;
+  document.getElementById('L2').style.transform = `translate(${420 + Math.cos(t * .45) * 240}px, ${1150 + Math.sin(t * .35) * 220}px)`;
+  document.getElementById('grid').style.transform = `perspective(900px) rotateX(70deg) translateY(${(t * 140) % 120}px)`;
+  document.querySelector('#bar i').style.width = (C(t / F.duration) * 100) + '%';
+  // caméra : poussée lente + secousses sur les impacts
+  let sh = 0;
+  for (const [ti, amp] of F.shakes) { const k = t - ti; if (k > 0 && k < .45) sh += amp * Math.exp(-k * 9) * Math.sin(k * 70); }
+  const scIdx = F.scenes.findIndex(s => t >= s.start && t < s.end);
+  const sc = F.scenes[scIdx === -1 ? F.scenes.length - 1 : scIdx];
+  const push = 1 + .045 * C((t - sc.start) / (sc.end - sc.start));
+  document.getElementById('cam').style.transform = `translate(${sh}px, ${sh * .6}px) scale(${push}) rotate(${sh * .02}deg)`;
+  // scènes
+  F.scenes.forEach((s, i) => {
+    const node = document.getElementById('sc' + i);
+    const vis = t >= s.start - 1e-4 && t < s.end + (s.tail || 0);
+    node.style.display = vis ? 'block' : 'none';
+    if (!vis) return;
+    const lt = t - s.start;
+    s.els.forEach((e, j) => {
+      const el = document.getElementById(`e${i}_${j}`);
+      const st = sample(e.kf, lt);
+      let extra = '';
+      if (e.float) extra = ` translateY(${Math.sin((lt + j) * e.float) * 14}px)`;
+      apply(el, st, extra);
+      if (e.countMulti) { const bs = el.querySelectorAll('b');
+        bs[0].textContent = Math.round(lerp(0, 8, E.io(C((lt - 1.2) / .7))));
+        bs[1].textContent = Math.round(lerp(8, 24, E.io(C((lt - 2.0) / 1.2)))); }
+      if (e.pulse && lt > 2.1) { el.style.transform += ` scale(${1 + .045 * Math.sin((lt - 2.1) * 7)})`; }
+      if (e.count) { const [a, b, t0, t1, suf] = e.count; el.querySelector('b').textContent = Math.round(lerp(a, b, E.io(C((lt - t0) / (t1 - t0))))) + (suf || ''); }
+      if (e.draw) { const [t0, t1] = e.draw; el.querySelectorAll('.draw').forEach(p => p.style.strokeDashoffset = 1 - E.io(C((lt - t0) / (t1 - t0)))); }
+      if (e.letters) { const [t0, gap] = e.letters; el.querySelectorAll('.lt').forEach((l, k) => { const p = C((lt - t0 - k * gap) / .5);
+        l.style.opacity = E.out(p); l.style.transform = `translateY(${(1 - E.out5(p)) * 120}px) rotate(${(1 - E.out(p)) * 12}deg)`; l.style.filter = p < 1 ? `blur(${(1 - p) * 14}px)` : 'none'; }); }
+    });
+  });
+  // transitions : double volet doré
+  const w = document.getElementById('wipe'), w2 = document.getElementById('wipe2');
+  w.style.display = 'none'; w2.style.display = 'none';
+  for (const tw of F.wipes) {
+    const k = (t - (tw - .32)) / .64;
+    if (k > 0 && k < 1) {
+      w.style.display = 'block'; w2.style.display = 'block';
+      const x = lerp(-2100, 1700, E.io(k));
+      w.style.transform = `translateX(${x}px) skewX(-18deg)`;
+      w2.style.transform = `translateX(${x - 260}px) skewX(-18deg)`;
+      w2.style.width = '1300px';
+    }
+  }
+  // flash sur l'impact final
+  let fl = 0; for (const tf of F.flashes) { const k = t - tf; if (k >= 0 && k < .35) fl = Math.max(fl, .55 * (1 - k / .35)); }
+  document.getElementById('flash').style.opacity = fl;
+  // sous-titres mot à mot
+  const caps = document.getElementById('caps');
+  const chunk = F.captions.find(c => t >= c.start && t < c.end);
+  if (!chunk) { caps.innerHTML = ''; return; }
+  if (caps.dataset.id !== chunk.id) { caps.dataset.id = chunk.id; caps.innerHTML = chunk.words.map(w => `<span>${w.w}</span>`).join(''); }
+  [...caps.children].forEach((sp, k) => {
+    const w = chunk.words[k]; const p = C((t - w.t) / .16);
+    sp.classList.toggle('on', t >= w.t && t < w.t2);
+    sp.style.opacity = t >= w.t - .02 ? 1 : .0;
+    sp.style.transform = `scale(${t >= w.t ? lerp(1.25, 1, E.out(p)) : .8}) translateY(${t >= w.t ? (1 - E.out(p)) * 14 : 14}px)`;
+  });
+}
+</script>
+</body></html>
