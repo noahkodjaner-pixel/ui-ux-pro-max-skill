@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéos courtes « Le Filon » (1080x1920). Chaque image est calculée par seek(t) : aucune minuterie, aucune transition CSS. -->
+<style>
+@font-face { font-family: Geist; font-weight: 400; src: url(fonts/geist-sans-latin-400-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 500; src: url(fonts/geist-sans-latin-500-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 700; src: url(fonts/geist-sans-latin-700-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 800; src: url(fonts/geist-sans-latin-800-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 900; src: url(fonts/geist-sans-latin-900-normal.woff2); }
+@font-face { font-family: Serif; font-style: italic; src: url(fonts/instrument-serif-latin-400-italic.woff2); }
+@font-face { font-family: Serif; font-style: normal; src: url(fonts/instrument-serif-latin-400-normal.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #061317; }
+body { font-family: Geist, "Noto Color Emoji", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+em, .serif { font-family: Serif, serif; font-style: italic; font-weight: 400; letter-spacing: -.5px; }
+.grad { background: linear-gradient(100deg, #FFE08A 0%, #F5B82E 30%, #ff7a5c 65%, #ff9ec4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.grad2 { background: linear-gradient(100deg, #7ef0c0 0%, #6cc4ff 50%, #b79cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+#bg { position: absolute; inset: 0; background: radial-gradient(1100px 1300px at 50% 45%, #0f2a31 0%, #091c21 45%, #050f12 100%); }
+#glow { position: absolute; width: 1200px; height: 1200px; left: -60px; top: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(245,184,46,.16), transparent 65%); }
+#stage { position: absolute; inset: 0; }
+.sc { position: absolute; inset: 0; display: none; }
+.abs { position: absolute; }
+/* nuage */
+.cloud { position: absolute; inset: 0; z-index: 1; isolation: isolate; perspective: 1100px; perspective-origin: 50% 46%; overflow: hidden; }
+.sprite { position: absolute; left: 430px; top: 800px; width: 220px; border-radius: 6px; box-shadow: 0 20px 40px rgba(0,0,0,.45); backface-visibility: visible; }
+.counter { position: absolute; left: 70px; bottom: 470px; display: flex; align-items: baseline; gap: 18px; }
+.counter b { font-size: 120px; font-weight: 800; letter-spacing: -4px; font-variant-numeric: tabular-nums; }
+.counter em { font-size: 76px; }
+.counter small { font-size: 26px; letter-spacing: 6px; opacity: .55; font-weight: 500; margin-left: 10px; }
+.outline { position: absolute; left: 0; right: 0; text-align: center; font-size: 150px; font-weight: 900; letter-spacing: -6px; color: transparent; -webkit-text-stroke: 3px #fff; white-space: nowrap; }
+/* phrase */
+.lines { position: absolute; left: 80px; right: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.line { font-size: 104px; line-height: 1.08; font-weight: 800; letter-spacing: -3.5px; }
+.line em { font-size: 128px; letter-spacing: -1px; }
+.w { display: inline-block; white-space: pre; }
+.grad .w, .grad2 .w { background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.counter, .outline { z-index: 5; text-shadow: 0 0 40px rgba(0,0,0,.6); }
+/* graphe */
+.kicker { position: absolute; left: 0; right: 0; text-align: center; font-size: 26px; letter-spacing: 8px; opacity: .55; font-weight: 500; }
+.heading { position: absolute; left: 0; right: 0; text-align: center; font-size: 104px; }
+.node { position: absolute; transform-origin: 50% 50%; display: flex; align-items: center; gap: 16px; padding: 22px 34px; border-radius: 999px; font-size: 42px; font-weight: 600; white-space: nowrap;
+  background: rgba(10,25,30,.85); border: 3px solid var(--c); box-shadow: 0 0 0 6px rgba(0,0,0,.2), 0 18px 40px rgba(0,0,0,.4); }
+.node .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: 0 0 18px var(--c); }
+.node.big { font-size: 52px; padding: 28px 46px; background: linear-gradient(180deg, rgba(245,184,46,.18), rgba(10,25,30,.9)); }
+svg.wires { position: absolute; inset: 0; overflow: visible; }
+.caption { position: absolute; left: 0; right: 0; text-align: center; font-size: 54px; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 22px; }
+.caption em { font-size: 66px; }
+.dashes { display: inline-flex; gap: 10px; } .dashes i { display: block; width: 40px; height: 8px; border-radius: 4px; }
+/* flux */
+.card { position: absolute; width: 290px; padding: 26px 24px; border-radius: 26px; background: #f6f3ea; color: #13343b; box-shadow: 0 30px 60px rgba(0,0,0,.45); text-align: center; }
+.card .ic { font-size: 74px; line-height: 1; }
+.card .tx { font-size: 34px; font-weight: 700; margin-top: 12px; letter-spacing: -.5px; }
+.card.dark { background: #0d2328; color: #fff; border: 2px solid rgba(245,184,46,.45); }
+.hub { position: absolute; left: 390px; top: 840px; width: 300px; height: 300px; border-radius: 74px; background: #0c262b; border: 3px solid rgba(245,184,46,.5);
+  box-shadow: 0 0 120px rgba(245,184,46,.35), 0 0 0 14px rgba(245,184,46,.06); display: flex; align-items: center; justify-content: center; }
+.label { position: absolute; right: 70px; text-align: right; }
+.label .s { font-size: 46px; font-weight: 600; }
+.label em { display: block; font-size: 112px; line-height: .95; }
+/* pastilles */
+.pill { position: absolute; left: 50%; padding: 20px 54px 28px; border-radius: 40px; font-size: 128px; font-weight: 900; letter-spacing: -6px; line-height: 1; color: #0b1f24; border: 12px solid; white-space: nowrap; }
+/* fin */
+#wipe { position: absolute; left: 540px; top: 960px; width: 10px; height: 10px; border-radius: 50%; background: #f4f1ea; transform: translate(-50%,-50%) scale(0); display: none; }
+.end { position: absolute; inset: 0; color: #0d2328; }
+.end .brand { position: absolute; left: 0; right: 0; top: 560px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+.end .brand span { font-size: 120px; font-weight: 800; letter-spacing: -4px; }
+.end .title { position: absolute; left: 80px; right: 80px; top: 800px; text-align: center; font-size: 62px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.15; }
+.end .tag { position: absolute; left: 0; right: 0; top: 990px; text-align: center; font-size: 56px; font-weight: 500; }
+.end .tag em { font-size: 74px; }
+.end .tag em.grad { background: linear-gradient(100deg, #D48A0C, #ff6b4a 60%, #e0457b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.end .cta { position: absolute; left: 50%; top: 1150px; padding: 28px 64px; border-radius: 999px; background: #0d2328; color: #fff; font-size: 54px; font-weight: 700; white-space: nowrap; }
+.end .price { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; font-size: 34px; letter-spacing: 6px; font-weight: 600; opacity: .55; }
+#grain { position: absolute; inset: 0; opacity: .06; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+</style></head>
+<body>
+<div id="bg"></div><div id="glow"></div>
+<div id="stage"></div>
+<div id="wipe"></div>
+<div id="grain"></div>
+<script>
+const E = {
+  lin: x => x, out: x => 1 - Math.pow(1 - x, 3), out5: x => 1 - Math.pow(1 - x, 5), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+};
+const C = x => Math.max(0, Math.min(1, x));
+const L = (a, b, k) => a + (b - a) * k;
+const P = (t, t0, d, e = 'out') => E[e](C((t - t0) / d));
+function rnd(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const LOGO = (size, id, glow) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block;overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#F5B82E"/><stop offset="1" stop-color="#D48A0C"/></linearGradient>
+  <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${glow ? 4 : 0}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#${id}f)"><path class="draw" pathLength="1" stroke-dasharray="1" d="M18 74 L38 56 L50 64 L80 28" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="draw" pathLength="1" stroke-dasharray="1" d="M66 26 H82 V42" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const words = html => html.replace(/(<em[^>]*>.*?<\/em>)|([^\s<]+)/g, (m, em, w) => em ? em.replace(/>([^<]+)</, (_, t) => '>' + t.split(' ').map(x => `<span class="w">${x}</span>`).join(' ') + '<') : `<span class="w">${w}</span>`);
+
+// ---------------- composants ----------------
+const COMP = {
+  // Nuage de pages en 3D, compteur et grand mot en contour
+  cloud: {
+    build(p, root) {
+      const r = rnd(p.seed || 3); let h = '<div class="cloud"><div class="cw" style="position:absolute;inset:0;transform-style:preserve-3d">';
+      this.sp = [];
+      for (let i = 0; i < p.n; i++) {
+        const sp = { x: (r() - .5) * 2000, y: (r() - .5) * 2600, z: -r() * 3600 + 200, rx: (r() - .5) * 50, ry: (r() - .5) * 70, rz: (r() - .5) * 40, img: p.images[i % p.images.length], spin: (r() - .5) * 30 };
+        if (i === 0) Object.assign(sp, { x: 0, y: -80, z: -250, rx: 4, ry: -14, rz: -3 });
+        this.sp.push(sp); h += `<img class="sprite" src="${sp.img}">`;
+      }
+      h += '</div></div>';
+      h += `<div class="counter"><b>1</b><em>${p.unit1}</em><small>${p.small || ''}</small></div>`;
+      if (p.word) h += `<div class="outline" style="top:${p.word.y || 360}px">${p.word.text}</div>`;
+      root.innerHTML = h;
+      this.imgs = root.querySelectorAll('.sprite');
+    },
+    seek(lt, p, root) {
+      // nombre de pages visibles : interpolation exponentielle entre les paliers
+      let n = 1; const K = p.counts;
+      for (let i = 0; i < K.length - 1; i++) { const [t0, a] = K[i], [t1, b] = K[i + 1]; if (lt >= t0) n = lt >= t1 ? b : Math.round(a * Math.pow(b / a, E.io((lt - t0) / (t1 - t0)))); }
+      const cnt = root.querySelector('.counter');
+      cnt.querySelector('b').textContent = Math.round(n * (p.mult || 1));
+      cnt.querySelector('em').textContent = n * (p.mult || 1) > 1 ? p.unit : p.unit1;
+      cnt.style.opacity = P(lt, .2, .5);
+      const camZ = 120 * lt + 650 * E.in(C(lt / p.dur)) ;
+      const vis = Math.min(this.sp.length, Math.ceil(n * this.sp.length / K[K.length - 1][1]));
+      this.sp.forEach((s, i) => {
+        const el = this.imgs[i];
+        const born = i === 0 ? 0 : K[0][0] + (i / this.sp.length) * (K[K.length - 1][0] - K[0][0]) * .98;
+        if (i >= vis && i > 0) { el.style.display = 'none'; return; }
+        const d = s.z + camZ; if (d > 900) { el.style.display = 'none'; return; }
+        el.style.display = 'block';
+        const pop = i === 0 ? P(lt, 0, .5, 'back') : P(lt, born, .45, 'out5');
+        const fly = i === 0 ? 0 : (1 - pop) * 900;
+        el.style.transform = `translate3d(${s.x}px,${s.y}px,${d - fly}px) rotateX(${s.rx}deg) rotateY(${s.ry + s.spin * lt * .3}deg) rotateZ(${s.rz}deg) scale(${.4 + .6 * pop})`;
+        const blur = Math.min(16, Math.abs(d + 380) * .011 + (i ? 0 : 0));
+        el.style.filter = `blur(${blur.toFixed(1)}px) brightness(${L(.55, 1, C(1 + d / 2500))})`;
+        el.style.opacity = C(pop * 1.4) * C((900 - d) / 300);
+      });
+      if (p.word) {
+        const o = root.querySelector('.outline'), k = P(lt, p.word.t, .55, 'out5');
+        o.style.opacity = k; o.style.letterSpacing = L(60, -6, k) + 'px';
+        o.style.filter = `blur(${(1 - k) * 18}px)`; o.style.transform = `scale(${L(1.25, 1, k)})`;
+      }
+    }
+  },
+  // Phrase révélée mot à mot (montée + défloutage)
+  say: {
+    build(p, root) { root.innerHTML = `<div class="lines">${p.lines.map(l => typeof l === 'object' ? `<div class="line"><span class="w" style="${l.style}">${l.html}</span></div>` : `<div class="line">${words(l)}</div>`).join('')}</div>`; this.ws = root.querySelectorAll('.w'); },
+    seek(lt, p, root) {
+      this.ws.forEach((w, i) => { const k = P(lt, (p.t0 || .1) + i * (p.gap || .09), .45, 'out5');
+        w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 40}px)`; w.style.filter = k < 1 ? `blur(${(1 - k) * 16}px)` : 'none'; });
+      const s = 1 + .03 * C(lt / p.dur); root.querySelector('.lines').style.transform = `scale(${s})`;
+    }
+  },
+  // Graphe : bulles reliées par des courbes avec des points lumineux
+  graph: {
+    build(p, root) {
+      let h = `<div class="kicker" style="top:${(p.top || 250)}px">${p.kicker}</div><div class="heading serif" style="top:${(p.top || 250) + 40}px">${p.heading}</div><svg class="wires" viewBox="0 0 1080 1920"><defs>
+        <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B82E"/><stop offset="1" stop-color="#7ef0c0"/></linearGradient></defs>`;
+      p.edges.forEach((e, i) => { h += `<path id="ed${i}" fill="none" stroke="url(#wg)" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`;
+        for (let k = 0; k < 3; k++) h += `<circle class="pt${i}" r="8" fill="#fff" style="filter:drop-shadow(0 0 8px #F5B82E)"/>`; });
+      h += '</svg>';
+      p.nodes.forEach(n => h += `<div class="node ${n.big ? 'big' : ''}" id="nd_${n.id}" style="--c:${n.c};left:${n.x}px;top:${n.y}px;transform:translate(-50%,-50%)"><span class="dot"></span>${n.label}</div>`);
+      h += `<div class="caption" style="top:${p.capY || 1360}px"><span class="dashes"><i style="background:#F5B82E"></i><i style="background:#ff7a5c"></i><i style="background:#7ef0c0"></i></span>${p.caption}</div>`;
+      root.innerHTML = h;
+    },
+    seek(lt, p, root) {
+      root.querySelector('.kicker').style.opacity = P(lt, 0, .4) * .55;
+      const hd = root.querySelector('.heading'), hk = P(lt, .05, .6, 'out5');
+      hd.style.opacity = hk; hd.style.transform = `translateY(${(1 - hk) * 30}px)`; hd.style.filter = `blur(${(1 - hk) * 12}px)`;
+      const pos = {};
+      p.nodes.forEach(n => { pos[n.id] = n; const el = root.querySelector('#nd_' + n.id), k = P(lt, n.t, .5, 'back');
+        el.style.opacity = C(k * 2); el.style.transform = `translate(-50%,-50%) scale(${L(.4, 1, k)})`; });
+      p.edges.forEach((e, i) => {
+        const a = pos[e.from], b = pos[e.to], y1 = a.y + 46, y2 = b.y - 46, my = (y1 + y2) / 2;
+        const path = root.querySelector('#ed' + i);
+        path.setAttribute('d', `M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2}`);
+        const len = path.getTotalLength(), k = P(lt, e.t, .7, 'io');
+        path.style.strokeDasharray = len; path.style.strokeDashoffset = len * (1 - k);
+        root.querySelectorAll('.pt' + i).forEach((c, j) => {
+          if (k < 1) { c.style.opacity = 0; return; }
+          const u = ((lt - e.t - .7) * .55 + j / 3) % 1, pt = path.getPointAtLength(u * len);
+          c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = Math.sin(u * Math.PI);
+        });
+      });
+      const cap = root.querySelector('.caption'), ck = P(lt, p.capT, .6, 'out5');
+      cap.style.opacity = ck; cap.style.transform = `translateY(${(1 - ck) * 30}px)`; cap.style.filter = `blur(${(1 - ck) * 10}px)`;
+    }
+  },
+  // Flux : ce que tu donnes → logo → ce que tu obtiens
+  flow: {
+    build(p, root) {
+      let h = '<svg class="wires" viewBox="0 0 1080 1920">';
+      [...p.ins, ...p.outs].forEach((c, i) => { h += `<path id="fw${i}" fill="none" stroke="#F5B82E" stroke-opacity=".5" stroke-width="4"/>`; for (let k = 0; k < 2; k++) h += `<circle class="fp${i}" r="7" fill="#fff" style="filter:drop-shadow(0 0 8px #F5B82E)"/>`; });
+      h += '</svg>';
+      p.ins.forEach((c, i) => h += `<div class="card" id="fi${i}" style="left:${c.x - 145}px;top:${c.y}px"><div class="ic">${c.ic}</div><div class="tx">${c.tx}</div></div>`);
+      p.outs.forEach((c, i) => h += `<div class="card dark" id="fo${i}" style="left:${c.x - 145}px;top:${c.y}px"><div class="ic">${c.ic}</div><div class="tx">${c.tx}</div></div>`);
+      h += `<div class="hub">${LOGO(190, 'hl', true)}</div>`;
+      p.labels.forEach((l, i) => h += `<div class="label" id="fl${i}" style="top:${l.y}px"><div class="s">${l.s}</div><em class="${l.cls || 'grad'}">${l.em}</em></div>`);
+      root.innerHTML = h;
+    },
+    seek(lt, p, root) {
+      const hub = root.querySelector('.hub'), hk = P(lt, .1, .6, 'back');
+      hub.style.transform = `scale(${L(.3, 1, hk) * (1 + .03 * Math.sin(lt * 4))})`; hub.style.opacity = C(hk * 2);
+      hub.querySelectorAll('.draw').forEach(d => d.style.strokeDashoffset = 1 - P(lt, .3, .8, 'io'));
+      const all = [...p.ins.map((c, i) => ({ c, el: root.querySelector('#fi' + i), out: false })), ...p.outs.map((c, i) => ({ c, el: root.querySelector('#fo' + i), out: true }))];
+      all.forEach((o, i) => {
+        const k = P(lt, o.c.t, .55, 'back');
+        o.el.style.opacity = C(k * 2); o.el.style.transform = `translateY(${(1 - k) * (o.out ? 120 : -120)}px) rotate(${o.c.r || 0}deg) scale(${L(.6, 1, k)})`;
+        const path = root.querySelector('#fw' + i), cx = o.c.x, cy = o.out ? o.c.y : o.c.y + 210, hx = 540, hy = o.out ? 1140 : 840;
+        const d = o.out ? `M${hx},${hy} C${hx},${(hy + cy) / 2} ${cx},${(hy + cy) / 2} ${cx},${cy}` : `M${cx},${cy} C${cx},${(cy + hy) / 2} ${hx},${(cy + hy) / 2} ${hx},${hy}`;
+        path.setAttribute('d', d);
+        const len = path.getTotalLength(), w = P(lt, o.c.t + (o.out ? 0 : .25), .6, 'io');
+        path.style.strokeDasharray = len; path.style.strokeDashoffset = o.out ? len * (1 - w) : len * (1 - w);
+        root.querySelectorAll('.fp' + i).forEach((c, j) => { if (w < 1) { c.style.opacity = 0; return; }
+          const u = ((lt - o.c.t) * .7 + j / 2) % 1, pt = path.getPointAtLength(u * len); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = Math.sin(u * Math.PI); });
+      });
+      p.labels.forEach((l, i) => { const el = root.querySelector('#fl' + i), k = P(lt, l.t, .5, 'out5'), out = l.t2 ? P(lt, l.t2, .35, 'in') : 0;
+        el.style.opacity = k * (1 - out); el.style.transform = `translateX(${(1 - k) * 80 - out * 80}px)`; el.style.filter = `blur(${(1 - k + out) * 10}px)`; });
+    }
+  },
+  // Mots empilés dans des pastilles de couleur
+  pills: {
+    build(p, root) { root.innerHTML = p.items.map((it, i) => `<div class="pill" style="top:${it.y}px;background:${it.bg};border-color:${it.bd}">${it.tx}</div>`).join(''); },
+    seek(lt, p, root) {
+      root.querySelectorAll('.pill').forEach((el, i) => { const it = p.items[i], k = P(lt, it.t, .45, 'back');
+        el.style.opacity = C(k * 3); el.style.transform = `translateX(-50%) translateX(${it.dx || 0}px) rotate(${L(it.r * 3, it.r, k)}deg) scale(${L(.2, 1, k)})`; });
+      root.style.transform = `scale(${1 + .04 * C(lt / p.dur)})`;
+    }
+  },
+  // Carte de fin sur fond clair, ouverte par un cercle
+  end: {
+    build(p, root) {
+      root.innerHTML = `<div class="end"><div class="brand">${LOGO(150, 'el', false).replace('<svg ', '<svg style="background:#0d2328;border-radius:36px;padding:14px" ')}<span>Le Filon</span></div>
+        <div class="title">${p.title}</div><div class="tag">${p.tag}</div><div class="cta">📌 Lien en bio</div><div class="price">${p.price}</div></div>`;
+    },
+    seek(lt, p, root) {
+      const w = document.getElementById('wipe'), k = P(lt, 0, .7, 'io');
+      w.style.display = k < 1 ? 'block' : 'none'; w.style.transform = `translate(-50%,-50%) scale(${k * 260})`;
+      root.style.background = k >= 1 ? '#f4f1ea' : 'transparent';
+      root.querySelector('.end').style.opacity = k >= 1 ? 1 : 0;
+      const b = root.querySelector('.brand'), bk = P(lt, .55, .6, 'back');
+      b.style.opacity = C(bk * 2); b.style.transform = `scale(${L(.6, 1, bk)})`;
+      b.querySelectorAll('.draw').forEach(d => d.style.strokeDashoffset = 1 - P(lt, .7, .7, 'io'));
+      [['.title', .85], ['.tag', 1.1], ['.price', 1.6]].forEach(([s, t]) => { const el = root.querySelector(s), kk = P(lt, t, .55, 'out5');
+        el.style.opacity = kk * (s === '.price' ? .55 : 1); el.style.transform = `translateY(${(1 - kk) * 30}px)`; el.style.filter = `blur(${(1 - kk) * 10}px)`; });
+      const c = root.querySelector('.cta'), ck = P(lt, 1.35, .5, 'back');
+      c.style.opacity = C(ck * 2); c.style.transform = `translateX(-50%) scale(${L(.5, 1, ck) * (lt > 1.9 ? 1 + .035 * Math.sin((lt - 1.9) * 6) : 1)})`;
+    }
+  },
+};
+
+// ---------------- moteur ----------------
+let FILM;
+function setup(film) {
+  FILM = film; const st = document.getElementById('stage');
+  st.innerHTML = film.scenes.map((s, i) => `<div class="sc" id="sc${i}"></div>`).join('');
+  film.scenes.forEach((s, i) => { s.p.dur = s.end - s.start; s.c = Object.create(COMP[s.type]); s.c.build(s.p, document.getElementById('sc' + i)); });
+}
+function seek(t) {
+  const F = FILM;
+  document.getElementById('glow').style.transform = `translate(${Math.sin(t * .6) * 120}px, ${Math.cos(t * .45) * 160}px)`;
+  document.getElementById('wipe').style.display = 'none';
+  F.scenes.forEach((s, i) => {
+    const el = document.getElementById('sc' + i), vis = t >= s.start && t < s.end;
+    el.style.display = vis ? 'block' : 'none'; if (!vis) return;
+    const lt = t - s.start;
+    // entrée rapide en zoom + flou, sortie en zoom avant (jamais pour la carte de fin)
+    if (s.type !== 'end') {
+      const ki = P(lt, 0, .3, 'out'), ko = P(t, s.end - .22, .22, 'in');
+      el.style.opacity = C(ki * 1.5) * (1 - ko);
+      el.style.transform = `scale(${L(.94, 1, ki) * L(1, 1.12, ko)})`;
+      el.style.filter = (ki < 1 || ko > 0) ? `blur(${(1 - ki) * 14 + ko * 18}px)` : 'none';
+    }
+    s.c.seek(lt, s.p, el);
+  });
+}
+</script>
+</body></html>

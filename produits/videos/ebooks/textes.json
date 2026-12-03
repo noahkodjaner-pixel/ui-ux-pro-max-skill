@@ -1,0 +1,23 @@
+{
+  "cv": [
+    ["a", "Tu envoies des dizaines de CV…"],
+    ["b", "et personne ne te répond ?"],
+    ["c", "Le problème, c'est pas toi. C'est la structure de ton CV."],
+    ["d", "Ce guide te donne la méthode, et deux modèles prêts à remplir."],
+    ["e", "Le lien est dans ma bio."]
+  ],
+  "vinted": [
+    ["a", "Tout le monde vend sur Vinntède…"],
+    ["b", "mais presque personne ne calcule sa marge."],
+    ["c", "Tu achètes au vide-grenier, tu revends au bon prix."],
+    ["d", "Toute la méthode est dans ce guide."],
+    ["e", "Le lien est dans ma bio."]
+  ],
+  "pro": [
+    ["a", "Trente ventes dans l'année ?"],
+    ["b", "Le fisc est déjà prévenu."],
+    ["c", "Passe en pro, sans stress : ton statut, ton compte Vinntède Pro, ta compta."],
+    ["d", "Tout est expliqué, pour la France et la Belgique."],
+    ["e", "Le lien est dans ma bio."]
+  ]
+}
