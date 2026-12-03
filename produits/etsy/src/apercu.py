@@ -1,5 +1,5 @@
 # Construit un PDF d'aperçu des 3 produits Etsy : python3 produits/etsy/src/apercu.py
-# -> produits/etsy/Apercu-des-3-produits.pdf
+# -> produits/etsy/Apercu-1-Pack-CV.pdf, Apercu-2-Planner-budget.pdf, Apercu-3-Kit-revendeur.pdf
 import os, subprocess, tempfile, datetime, shutil, json
 from openpyxl import load_workbook
 from pypdf import PdfReader, PdfWriter
@@ -181,15 +181,17 @@ subprocess.run(['node', os.path.join(TMP, 'print.js')], check=True, cwd=HERE)
 # ---------- 3. assemblage
 cvpdf = os.path.join(TMP, 'cvpdf'); os.makedirs(cvpdf)
 lo_pdf(sorted(os.path.join(ETSY, 'pack-cv', f) for f in os.listdir(os.path.join(ETSY, 'pack-cv')) if f.endswith('.docx')), os.path.join(cvpdf, 'x.pdf'))
-order = [out_parts['cover'], out_parts['cv']] + [os.path.join(cvpdf, f) for f in sorted(os.listdir(cvpdf))] + [
-    os.path.join(ETSY, 'pack-cv', 'Mode-d-emploi-et-conseils-CV.pdf'),
-    out_parts['budget'], os.path.join(ETSY, 'planner-budget', 'Planner-Budget-a-imprimer.pdf'), out_parts['budget-xl'],
-    out_parts['kit'], os.path.join(ETSY, 'kit-revendeur', 'Carnet-du-revendeur-a-imprimer.pdf'), out_parts['kit-xl']]
-w = PdfWriter()
-for f in order:
-    for p in PdfReader(f).pages:
-        w.add_page(p)
-dest = os.path.join(ETSY, 'Apercu-des-3-produits.pdf')
-w.write(dest)
-print('OK', dest, len(w.pages), 'pages')
+groupes = {
+    'Apercu-1-Pack-CV.pdf': [out_parts['cv']] + [os.path.join(cvpdf, f) for f in sorted(os.listdir(cvpdf))] + [os.path.join(ETSY, 'pack-cv', 'Mode-d-emploi-et-conseils-CV.pdf')],
+    'Apercu-2-Planner-budget.pdf': [out_parts['budget'], os.path.join(ETSY, 'planner-budget', 'Planner-Budget-a-imprimer.pdf'), out_parts['budget-xl']],
+    'Apercu-3-Kit-revendeur.pdf': [out_parts['kit'], os.path.join(ETSY, 'kit-revendeur', 'Carnet-du-revendeur-a-imprimer.pdf'), out_parts['kit-xl']],
+}
+for nom, fichiers in groupes.items():
+    w = PdfWriter()
+    for f in fichiers:
+        for p in PdfReader(f).pages:
+            w.add_page(p)
+    dest = os.path.join(ETSY, nom)
+    w.write(dest)
+    print('OK', nom, len(w.pages), 'pages')
 shutil.rmtree(TMP)
