@@ -69,6 +69,41 @@ svg.wires { position: absolute; inset: 0; overflow: visible; }
 .end .tag em.grad { background: linear-gradient(100deg, #D48A0C, #ff6b4a 60%, #e0457b); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .end .cta { position: absolute; left: 50%; top: 1150px; padding: 28px 64px; border-radius: 999px; background: #0d2328; color: #fff; font-size: 54px; font-weight: 700; white-space: nowrap; }
 .end .price { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; font-size: 34px; letter-spacing: 6px; font-weight: 600; opacity: .55; }
+/* tampon */
+.paper { position: absolute; left: 200px; top: 520px; width: 680px; height: 960px; background: #fdfdfb; border-radius: 6px; box-shadow: 0 40px 80px rgba(0,0,0,.5); padding: 60px 56px; color: #333; font-family: "Times New Roman", serif; }
+.paper h5 { font-size: 46px; text-align: center; text-decoration: underline; margin-bottom: 40px; font-weight: 700; }
+.paper p { font-size: 25px; margin-bottom: 14px; }
+.paper i.bar { display: block; height: 14px; background: #d9d9d9; border-radius: 3px; margin: 14px 0; }
+.stampx { position: absolute; left: 540px; top: 1000px; padding: 16px 46px; border: 14px solid #e5383b; color: #e5383b; border-radius: 22px; font-size: 140px; font-weight: 900; letter-spacing: 4px; white-space: nowrap; background: rgba(229,56,59,.06); }
+.topq { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 100px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; }
+.topq em { font-size: 124px; }
+/* éventail */
+.fan { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 50%; }
+.fcard { position: absolute; left: 50%; top: 560px; transform-style: preserve-3d; }
+.fcard img { display: block; border-radius: 10px; box-shadow: 0 40px 80px rgba(0,0,0,.55); }
+.fcard .lb { position: absolute; left: 50%; bottom: -96px; transform: translateX(-50%); padding: 14px 34px; border-radius: 999px; font-size: 38px; font-weight: 700; white-space: nowrap; background: #f4f1ea; color: #13343b; }
+/* tableur */
+.win { position: absolute; left: 40px; width: 1000px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,.55); color: #1f2430; }
+.win .tb { height: 64px; background: #eef0f3; display: flex; align-items: center; gap: 12px; padding: 0 26px; font-size: 24px; color: #666; }
+.win .tb i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.win table { border-collapse: collapse; width: 100%; font-size: 31px; table-layout: fixed; }
+.win td { border: 1px solid #e6e8ec; height: 92px; padding: 0 16px; white-space: nowrap; overflow: hidden; }
+.win td.rn { background: #f5f6f8; color: #a0a6b0; text-align: center; font-size: 22px; padding: 0; }
+.win tr.h td { background: #13343b; color: #fff; font-weight: 700; font-size: 26px; height: 74px; }
+.win td.calc { background: #f4f1ea; text-align: center; font-weight: 800; color: #13343b; }
+.win td.cur { box-shadow: inset 0 0 0 4px #ff6b4a; }
+.flybadge { position: absolute; padding: 18px 40px; border-radius: 999px; font-size: 64px; font-weight: 900; color: #0b1f24; background: #7ef0c0; box-shadow: 0 20px 50px rgba(0,0,0,.45); white-space: nowrap; }
+/* compteur */
+.big { position: absolute; left: 0; right: 0; text-align: center; font-size: 250px; font-weight: 900; letter-spacing: -12px; font-variant-numeric: tabular-nums; line-height: 1; }
+.subl { position: absolute; left: 0; right: 0; text-align: center; font-size: 30px; letter-spacing: 10px; font-weight: 600; opacity: .6; }
+.meter { position: absolute; left: 110px; width: 860px; height: 64px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; display: block; }
+.mark { position: absolute; width: 6px; height: 110px; background: #fff; border-radius: 3px; }
+.fall { position: absolute; font-size: 110px; }
+/* barres */
+.col { position: absolute; bottom: 470px; width: 250px; border-radius: 34px 34px 10px 10px; }
+.col b { position: absolute; left: 0; right: 0; top: -150px; text-align: center; font-size: 110px; font-weight: 900; letter-spacing: -5px; }
+.col span { position: absolute; left: -30px; right: -30px; bottom: -100px; text-align: center; font-size: 44px; font-weight: 700; }
 #grain { position: absolute; inset: 0; opacity: .06; mix-blend-mode: overlay; pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
 </style></head>
@@ -224,6 +259,120 @@ const COMP = {
       root.querySelectorAll('.pill').forEach((el, i) => { const it = p.items[i], k = P(lt, it.t, .45, 'back');
         el.style.opacity = C(k * 3); el.style.transform = `translateX(-50%) translateX(${it.dx || 0}px) rotate(${L(it.r * 3, it.r, k)}deg) scale(${L(.2, 1, k)})`; });
       root.style.transform = `scale(${1 + .04 * C(lt / p.dur)})`;
+    }
+  },
+  // Un mauvais CV, puis un tampon « REFUSÉ » qui claque (avec secousse)
+  stamp: {
+    build(p, root) {
+      root.innerHTML = `<div class="topq">${p.q}</div><div class="paper"><h5>CURRICULUM VITAE</h5><p><b>Nom :</b> Jean Exemple</p><p><b>Adresse :</b> 12 rue des Lilas, 2e étage, porte gauche</p><p><b>Né le :</b> 01/01/2000 · Célibataire</p><p style="margin-top:30px"><b><u>Expériences :</u></b></p><i class="bar" style="width:92%"></i><i class="bar" style="width:80%"></i><i class="bar" style="width:86%"></i><p style="margin-top:30px"><b><u>Qualités :</u></b> dynamique, motivé, polyvalent, sérieux</p><i class="bar" style="width:70%"></i><i class="bar" style="width:90%"></i><p style="margin-top:30px"><b><u>Loisirs :</u></b> sorties, musique, foot</p><i class="bar" style="width:60%"></i></div><div class="stampx">REFUSÉ</div>`;
+    },
+    seek(lt, p, root) {
+      const q = root.querySelector('.topq'), qk = P(lt, .05, .5, 'out5');
+      q.style.opacity = qk; q.style.transform = `translateY(${(1 - qk) * 40}px)`; q.style.filter = `blur(${(1 - qk) * 14}px)`;
+      const pa = root.querySelector('.paper'), pk = P(lt, .1, .6, 'back');
+      const hit = lt - p.t, shake = hit > 0 ? Math.sin(hit * 70) * 26 * Math.exp(-hit * 9) : 0;
+      pa.style.opacity = C(pk * 2); pa.style.transform = `translate(${shake}px, ${(1 - pk) * 300 + shake * .4}px) rotate(${L(-12, -3, pk)}deg)`;
+      pa.style.filter = hit > 0 ? `grayscale(1) brightness(${L(.65, 1, Math.exp(-hit * 3))})` : 'none';
+      const st = root.querySelector('.stampx'), sk = P(lt, p.t - .12, .12, 'in');
+      st.style.opacity = sk; st.style.transform = `translate(-50%,-50%) rotate(-14deg) scale(${L(3.2, 1, sk)})`;
+      root.style.transform = `translate(${shake * .5}px,${shake * .3}px)`;
+    }
+  },
+  // Éventail 3D d'images (modèles, pages)
+  fan: {
+    build(p, root) {
+      root.innerHTML = (p.heading ? `<div class="kicker" style="top:${p.top || 230}px">${p.kicker || ''}</div><div class="heading serif" style="top:${(p.top || 230) + 40}px">${p.heading}</div>` : '') +
+        `<div class="fan">${p.images.map((im, i) => `<div class="fcard" style="width:${p.w}px;margin-left:${-p.w / 2}px;top:${p.y || 560}px"><img src="${im}" style="width:${p.w}px">${p.labels ? `<div class="lb">${p.labels[i]}</div>` : ''}</div>`).join('')}</div>`;
+    },
+    seek(lt, p, root) {
+      if (p.heading) { root.querySelector('.kicker').style.opacity = P(lt, 0, .4) * .55; const hd = root.querySelector('.heading'), hk = P(lt, .05, .6, 'out5');
+        hd.style.opacity = hk; hd.style.transform = `translateY(${(1 - hk) * 30}px)`; hd.style.filter = `blur(${(1 - hk) * 12}px)`; }
+      const n = p.images.length, cards = root.querySelectorAll('.fcard'), sway = Math.sin(lt * .9) * 5;
+      cards.forEach((c, i) => {
+        const k = P(lt, (p.t0 || .1) + i * (p.gap || .14), .7, 'back'), sp = P(lt, p.spreadT || .5, .9, 'io');
+        const a = ((i - (n - 1) / 2) * p.spread * sp + sway) * Math.PI / 180, R = p.R;
+        const x = Math.sin(a) * R, z = (Math.cos(a) - 1) * R + (p.front && i === p.front ? 120 * sp : 0);
+        c.style.opacity = C(k * 2); c.style.zIndex = Math.round(1000 + z);
+        c.style.transform = `translate3d(${x}px, ${(1 - k) * 900}px, ${z}px) rotateY(${a * 180 / Math.PI * .9}deg) rotateZ(${(1 - k) * (i % 2 ? 20 : -20)}deg)`;
+      });
+    }
+  },
+  // Tableur qui se remplit et calcule tout seul
+  sheet: {
+    build(p, root) {
+      const W = p.cols.reduce((a, c) => a + c.w, 0);
+      let h = (p.heading ? `<div class="kicker" style="top:${p.top || 250}px">${p.kicker || ''}</div><div class="heading serif" style="top:${(p.top || 250) + 40}px">${p.heading}</div>` : '');
+      h += `<div class="win" style="top:${p.y}px"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:18px">${p.file}</span></div><table><colgroup><col style="width:48px">${p.cols.map(c => `<col style="width:${c.w / W * 952}px">`).join('')}</colgroup>
+        <tr class="h"><td class="rn"></td>${p.cols.map(c => `<td style="${c.calc ? 'text-align:center' : ''}">${c.h}</td>`).join('')}</tr>
+        ${p.rows.map((r, j) => `<tr><td class="rn">${j + 1}</td>${p.cols.map((c, i) => `<td class="${c.calc ? 'calc' : ''}" id="c${j}_${i}"></td>`).join('')}</tr>`).join('')}
+        ${Array.from({ length: p.empty || 1 }, (_, j) => `<tr><td class="rn">${p.rows.length + j + 1}</td>${p.cols.map(c => `<td class="${c.calc ? 'calc' : ''}"></td>`).join('')}</tr>`).join('')}</table></div>`;
+      (p.badges || []).forEach((b, i) => h += `<div class="flybadge" id="bd${i}" style="left:${b.x}px;top:${b.y}px;background:${b.bg || '#7ef0c0'}">${b.text}</div>`);
+      root.innerHTML = h;
+    },
+    seek(lt, p, root) {
+      if (p.heading) { root.querySelector('.kicker').style.opacity = P(lt, 0, .4) * .55; const hd = root.querySelector('.heading'), hk = P(lt, .05, .6, 'out5');
+        hd.style.opacity = hk; hd.style.transform = `translateY(${(1 - hk) * 30}px)`; hd.style.filter = `blur(${(1 - hk) * 12}px)`; }
+      const w = root.querySelector('.win'), wk = P(lt, .1, .6, 'back');
+      w.style.opacity = C(wk * 2); w.style.transform = `translateY(${(1 - wk) * 200}px) scale(${L(.85, 1, wk)})`;
+      p.rows.forEach((r, j) => {
+        let t = r.t;
+        p.cols.forEach((c, i) => {
+          const el = root.querySelector(`#c${j}_${i}`), v = r.v[i];
+          if (!c.calc) {
+            const d = Math.max(.12, v.length * .028), k = C((lt - t) / d);
+            el.textContent = v.slice(0, Math.round(v.length * k)); el.classList.toggle('cur', lt >= t && lt < t + d + .05); t += d + .04;
+          } else {
+            const k = P(lt, r.calcT + (i - p.cols.findIndex(x => x.calc)) * .08, .35, 'back');
+            el.textContent = k > 0 ? v : ''; el.style.transform = `scale(${k > 0 ? L(1.6, 1, k) : 1})`;
+            el.style.background = k > 0 && k < 1 ? '#7ef0c0' : ''; el.style.color = c.good && k > 0 ? '#1e8449' : '';
+          }
+        });
+      });
+      (p.badges || []).forEach((b, i) => { const el = root.querySelector('#bd' + i), k = P(lt, b.t, .5, 'back');
+        el.style.opacity = C(k * 2); el.style.transform = `translateY(${(1 - k) * 120 - (lt - b.t > 0 ? (lt - b.t) * 14 : 0)}px) rotate(${b.r || -4}deg) scale(${L(.3, 1, k)})`; });
+    }
+  },
+  // Gros chiffre qui défile (+ jauge facultative, + emoji qui tombent)
+  count: {
+    build(p, root) {
+      let h = `<div class="subl" style="top:${p.y - 140}px">${p.label}</div><div class="big" style="top:${p.y}px">0</div>`;
+      if (p.sub) h += `<div class="topq" style="top:${p.y + 330}px;font-size:70px">${p.sub}</div>`;
+      if (p.bar) h += `<div class="meter" style="top:${p.y + 330}px"><i></i></div><div class="mark" style="left:${110 + 860 * p.bar.mark / p.bar.max - 3}px;top:${p.y + 307}px"></div><div class="subl" style="top:${p.y + 450}px;opacity:.9;letter-spacing:4px;font-size:40px">${p.bar.label}</div>`;
+      if (p.emoji) for (let i = 0; i < 9; i++) h += `<div class="fall">${p.emoji}</div>`;
+      root.innerHTML = h;
+    },
+    seek(lt, p, root) {
+      const k = P(lt, p.t0, p.t1 - p.t0, p.ease || 'io'), v = Math.round(L(p.from, p.to, k));
+      const b = root.querySelector('.big'), bk = P(lt, 0, .5, 'back');
+      b.textContent = (p.prefix || '') + v.toLocaleString('fr-FR').replace(/ /g, ' ') + (p.suffix || '');
+      const hot = C((k - (p.hotFrom || .7)) / (1 - (p.hotFrom || .7)));
+      b.style.color = hot > 0 ? `rgb(${L(255, 255, hot)},${L(255, 90, hot)},${L(255, 74, hot)})` : '#fff';
+      const end = lt - p.t1, sh = end > 0 ? Math.sin(end * 60) * 18 * Math.exp(-end * 8) : 0;
+      b.style.opacity = C(bk * 2); b.style.transform = `translateX(${sh}px) scale(${L(.5, 1, bk) * (1 + (end > 0 ? .08 * Math.exp(-end * 6) : 0))})`;
+      root.querySelector('.subl').style.opacity = P(lt, .1, .4) * .6;
+      const sub = root.querySelector('.topq'); if (sub) { const sk = P(lt, p.subT || p.t1, .5, 'out5'); sub.style.opacity = sk; sub.style.transform = `translateY(${(1 - sk) * 30}px)`; sub.style.filter = `blur(${(1 - sk) * 10}px)`; }
+      if (p.bar) { const f = root.querySelector('.meter i'), r = v / p.bar.max;
+        f.style.width = (r * 100) + '%'; f.style.background = r > .8 ? 'linear-gradient(90deg,#F5B82E,#ff5a4a)' : 'linear-gradient(90deg,#7ef0c0,#F5B82E)';
+        const lbl = root.querySelectorAll('.subl')[1]; lbl.style.opacity = P(lt, p.bar.t, .4); lbl.style.color = '#ff7a5c';
+        root.querySelector('.meter').style.opacity = root.querySelector('.mark').style.opacity = P(lt, .2, .4); }
+      root.querySelectorAll('.fall').forEach((e, i) => { const r = rnd(i * 7919 + 17), x = 40 + (i * 373) % 940, sp = 500 + r() * 500, t0 = p.t0 + r() * (p.t1 - p.t0);
+        const u = lt - t0; e.style.display = u > 0 ? 'block' : 'none'; e.style.left = x + 'px'; e.style.top = (p.y + 120 + u * sp + u * u * 300) + 'px';
+        e.style.transform = `rotate(${u * (r() - .5) * 400}deg)`; e.style.opacity = C(1.6 - u); });
+    }
+  },
+  // Barres qui montent (règle 50/30/20)
+  bars: {
+    build(p, root) {
+      root.innerHTML = `<div class="kicker" style="top:${p.top}px">${p.kicker}</div><div class="heading serif" style="top:${p.top + 40}px">${p.heading}</div>` +
+        p.items.map((it, i) => `<div class="col" style="left:${p.x0 + i * p.dx}px;background:${it.c}"><b style="color:${it.c}">${it.pct}%</b><span>${it.label}</span></div>`).join('');
+    },
+    seek(lt, p, root) {
+      root.querySelector('.kicker').style.opacity = P(lt, 0, .4) * .55; const hd = root.querySelector('.heading'), hk = P(lt, .05, .6, 'out5');
+      hd.style.opacity = hk; hd.style.transform = `translateY(${(1 - hk) * 30}px)`; hd.style.filter = `blur(${(1 - hk) * 12}px)`;
+      root.querySelectorAll('.col').forEach((el, i) => { const it = p.items[i], k = P(lt, it.t, .7, 'back');
+        el.style.height = Math.max(0, it.pct * p.unit * k) + 'px'; el.style.opacity = C(k * 3);
+        el.querySelector('b').textContent = Math.round(it.pct * C(P(lt, it.t, .6, 'out'))) + '%';
+        el.querySelector('span').style.opacity = P(lt, it.t + .3, .4); });
     }
   },
   // Carte de fin sur fond clair, ouverte par un cercle

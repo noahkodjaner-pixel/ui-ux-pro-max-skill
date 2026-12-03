@@ -75,4 +75,55 @@ module.exports = {
       { type: 'end', start: 11.65, end: 15.4, p: { title: 'Passer en Vinted Pro<br>Partie 2', tag: 'Ton business, <em class="grad">en règle.</em>', price: 'GUIDE PDF · 15 € · -30 % AVEC LA PARTIE 1' } },
     ],
   },
+
+  // ================= ETSY : Pack CV =================
+  'etsy-cv': {
+    duration: 15.2,
+    voix: { a: 0.3, b: 2.1, c: 4.15, d: 7.15, e: 12.45 },
+    cuts: [3.95, 6.95, 8.75, 11.6],
+    scenes: [
+      { type: 'stamp', start: 0, end: 3.95, p: { q: 'Ton CV,<br>c\'est <em class="grad">ça ?</em>', t: 2.05 } },
+      { type: 'fan', start: 3.95, end: 6.95, p: { kicker: '4 MODÈLES PROS', heading: 'Choisis <span class="grad">le tien</span>', top: 220, y: 600, w: 450, R: 820, spread: 19, spreadT: .55, t0: .05, gap: .12,
+        images: ['etsy/CV-2-Classique.jpg', 'etsy/CV-1-Moderne.jpg', 'etsy/CV-3-Etudiant-premier-emploi.jpg', 'etsy/CV-4-Minimal.jpg'], labels: ['Classique', 'Moderne', 'Étudiant', 'Minimal'] } },
+      { type: 'say', start: 6.95, end: 8.75, p: { lines: ['Tu remplaces', '<em class="grad">le texte.</em>'], t0: .05, gap: .14 } },
+      { type: 'pills', start: 8.75, end: 11.6, p: { items: [
+        { tx: 'Word.', bg: '#b9dcff', bd: '#6cc4ff', y: 470, t: 0, r: -4, dx: -90 },
+        { tx: 'Google Docs.', bg: '#a9f5d6', bd: '#4fd9a0', y: 720, t: .3, r: 3, dx: 0 },
+        { tx: '30 min.', bg: '#ffd56b', bd: '#F5B82E', y: 980, t: 1.1, r: -3, dx: 40 } ] } },
+      { type: 'end', start: 11.6, end: 15.2, p: { title: 'Pack CV modifiable<br>4 modèles + lettre', tag: 'Ton CV, prêt en <em class="grad">30 min.</em>', price: 'SUR ETSY · 6,90 €' } },
+    ],
+  },
+  // ================= ETSY : Planner budget =================
+  'etsy-budget': {
+    duration: 14.6,
+    voix: { a: 0.3, b: 3.55, c: 8.15, d: 12.35 },
+    cuts: [3.35, 7.95, 11.45],
+    scenes: [
+      { type: 'count', start: 0, end: 3.35, p: { label: 'LE 15 DU MOIS', y: 760, from: 1800, to: 12, t0: .3, t1: 2.5, suffix: ' €', ease: 'io', hotFrom: .55, emoji: '💸', sub: 'Déjà <em class="grad">vide ?</em>', subT: 2.3 } },
+      { type: 'bars', start: 3.35, end: 7.95, p: { kicker: 'LA MÉTHODE', heading: 'La règle <span class="grad">50 / 30 / 20</span>', top: 230, x0: 115, dx: 310, unit: 15,
+        items: [{ pct: 50, label: 'Besoins', c: '#F5B82E', t: .2 }, { pct: 30, label: 'Envies', c: '#ff7a5c', t: 1.95 }, { pct: 20, label: 'Épargne', c: '#7ef0c0', t: 3.1 }] } },
+      { type: 'fan', start: 7.95, end: 11.45, p: { kicker: 'PLANNER À IMPRIMER', heading: '15 pages <span class="grad">+ tableur</span>', top: 220, y: 600, w: 420, R: 900, spread: 15, spreadT: .5, t0: .05, gap: .1,
+        images: ['etsy/planner-budget-6.jpg', 'etsy/planner-budget-8.jpg', 'etsy/planner-budget-1.jpg', 'etsy/planner-budget-12.jpg', 'etsy/planner-budget-3.jpg'] } },
+      { type: 'end', start: 11.45, end: 14.6, p: { title: 'Planner budget<br>à imprimer + tableur', tag: 'Ton budget, <em class="grad">enfin.</em>', price: 'SUR ETSY · 5,90 €' } },
+    ],
+  },
+  // ================= ETSY : Kit du revendeur =================
+  'etsy-kit': {
+    duration: 15.2,
+    voix: { a: 0.3, b: 2.05, c: 4.6, d: 9.15, e: 12.5 },
+    cuts: [1.9, 4.4, 8.95, 11.65],
+    scenes: [
+      { type: 'cloud', start: 0, end: 1.9, p: { seed: 9, n: 90, images: Array.from({ length: 11 }, (_, i) => `etsy/kit-revendeur-${i + 1}.jpg`), counts: [[0.05, 1], [.3, 1], [1.0, 24], [1.8, 47]],
+        unit1: 'article', unit: 'articles', small: 'EN STOCK', word: { text: 'Vinted.', t: .55, y: 330 } } },
+      { type: 'say', start: 1.9, end: 4.4, p: { lines: ['Tu gagnes', 'combien,', '<em class="grad">vraiment ?</em>'], t0: .1, gap: .16 } },
+      { type: 'sheet', start: 4.4, end: 8.95, p: { kicker: 'LE TABLEUR', heading: 'Tu notes. <span class="grad">Il calcule.</span>', top: 230, y: 560, file: 'Suivi-revendeur.xlsx', empty: 2,
+        cols: [{ h: 'Article', w: 330 }, { h: 'Achat', w: 130 }, { h: 'Vendu', w: 130 }, { h: 'Marge', w: 150, calc: 1, good: 1 }, { h: '×', w: 110, calc: 1 }, { h: 'Jours', w: 110, calc: 1 }],
+        rows: [{ t: .6, calcT: 1.35, v: ["Veste Levi's", '4 €', '22 €', '+18 €', '×5,5', '7'] },
+               { t: 1.7, calcT: 2.4, v: ['Air Max 90', '15 €', '42 €', '+27 €', '×2,8', '19'] },
+               { t: 2.75, calcT: 3.4, v: ['Lot 3 pulls', '9 €', '30 €', '+21 €', '×3,3', '12'] }],
+        badges: [{ t: 3.75, text: 'Marge : +66 €', x: 330, y: 1320, r: -4 }] } },
+      { type: 'count', start: 8.95, end: 11.65, p: { label: 'TES VENTES DE L\'ANNÉE', y: 640, from: 0, to: 28, t0: .2, t1: 1.6, ease: 'out', hotFrom: .8, bar: { max: 32, mark: 30, label: '⚠️ SEUIL DU FISC : 30 VENTES', t: 1.2 } } },
+      { type: 'end', start: 11.65, end: 15.2, p: { title: 'Kit du revendeur<br>tableur + carnet', tag: 'Revends, et <em class="grad">compte.</em>', price: 'SUR ETSY · 7,90 €' } },
+    ],
+  },
 };

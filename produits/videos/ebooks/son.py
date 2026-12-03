@@ -8,7 +8,9 @@ def load(path):
         "highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=250:t=q:w=1:g=-2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=2.2",
         "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
+import sys
 for name, c in cfg.items():
+    if sys.argv[1:] and name not in sys.argv[1:]: continue
     rng = np.random.default_rng(11); DUR = c["d"]; N = int(SR * DUR); t_all = np.arange(N) / SR
     def add(buf, t, sig, g=1.0):
         i = int(t * SR)
