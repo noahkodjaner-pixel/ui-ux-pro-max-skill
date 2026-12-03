@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Budget Planner</title>
+<link rel="stylesheet" href="etsy.css">
+<style>
+:root { --main: #1f3d36; --acc: #c9892b; --acc2: #c9892b; --soft: #f6f1e7; --line: #e2dccf; --ink: #2a2f3a; }
+.cover { background: #f6f1e7; padding: 0; }
+.cover .in { position: absolute; inset: 0; padding: 26mm 20mm; display: flex; flex-direction: column; }
+.cover h1 { font-size: 64pt; margin: 8mm 0 6mm; }
+.cover .sub { font-size: 13pt; color: #555c6a; max-width: 140mm; }
+.cover .blob { position: absolute; right: -75mm; bottom: -75mm; width: 190mm; height: 190mm; border-radius: 50%; background: #1f3d36; }
+.cover .blob2 { position: absolute; right: 22mm; bottom: 62mm; width: 46mm; height: 46mm; border-radius: 50%; background: #c9892b; }
+.cover .list { margin-top: 12mm; max-width: 120mm; position: relative; z-index: 2; color: #1f3d36; font-size: 11.5pt; line-height: 1.9; }
+.cover .list b { color: #c9892b; }
+.cover .brand { position: absolute; right: 20mm; bottom: 18mm; color: #f6f1e7; z-index: 2; font-weight: 700; letter-spacing: 3px; font-size: 9pt; }
+.toc { list-style: none; margin: 0; }
+.toc li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #cfc7b6; padding: 1.9mm 0; font-size: 10.5pt; }
+.toc li > span:last-child { color: var(--acc); font-weight: 700; }
+.rule { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 3mm 0 5mm; }
+.rule div { border-radius: 4mm; padding: 5mm 4mm; color: #fff; }
+.rule .n { font-family: S; font-size: 38pt; line-height: 1; }
+.therm { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.6mm; margin-top: 3mm; }
+.therm div { aspect-ratio: auto !important; height: 10.5mm; }
+.therm div { aspect-ratio: 1; border: 1.3px solid var(--line); border-radius: 2mm; display: flex; align-items: center; justify-content: center; font-size: 7.5pt; color: #a3a8b3; }
+.weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 5mm; font-size: 8.6pt; }
+.weeks div { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); height: 11.5mm; }
+.weeks .w { color: #8a90a0; width: 12mm; } .weeks .m { font-weight: 700; color: var(--main); flex: 1; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.2mm; }
+.cal div { aspect-ratio: 1; border: 1.3px solid var(--line); border-radius: 2.5mm; padding: 1.5mm; font-size: 8pt; color: #a3a8b3; }
+.cal .d { aspect-ratio: auto; border: none; text-align: center; font-weight: 700; color: var(--main); padding: 0; }
+.env { border: 1.4px solid var(--line); border-radius: 4mm; overflow: hidden; display: flex; flex-direction: column; }
+.env .t { background: var(--soft); padding: 2.5mm 3.5mm; display: flex; justify-content: space-between; font-weight: 700; color: var(--main); font-size: 9.5pt; }
+.env .t span:last-child { color: #8a90a0; font-weight: 400; font-size: 8pt; }
+.env .l { border-bottom: 1px solid var(--line); height: 6.8mm; margin: 0 3.5mm; font-size: 7.5pt; color: #b5b9c2; display: flex; align-items: flex-end; justify-content: space-between; }
+.env .l:last-child { border: none; font-weight: 700; color: var(--main); }
+.mood { display: flex; gap: 4mm; font-size: 16pt; }
+</style></head><body>
+<!-- 1. COVER -->
+<section class="page cover"><div class="blob"></div><div class="blob2"></div>
+  <div class="in">
+    <span class="kicker">Printable planner · undated</span>
+    <h1>My budget,<br><em>finally</em> under<br>control.</h1>
+    <p class="sub">The simple budget planner to see where your money goes, save every month and pay off debt, without the headache.</p>
+    <div class="list">
+      <b>✓</b> 50/30/20 rule and cash envelopes explained<br>
+      <b>✓</b> Monthly budget, expense tracker, subscriptions<br>
+      <b>✓</b> Savings, 52-week challenge, debt, emergency fund<br>
+      <b>✓</b> Bonus: a spreadsheet that does the math for you
+    </div>
+  </div>
+  <div class="brand">LE FILON</div>
+</section>
+
+<!-- 2. HOW TO -->
+<section class="page">
+  <span class="kicker">Welcome</span>
+  <h2>How to use <em>this planner</em></h2>
+  <p class="lead">This planner is undated: start any month you like. Print it once in full, then reprint the pages marked <span class="pill">× 12</span> every month.</p>
+  <ol class="toc">
+    <li><span>The method in 5 minutes</span><span>3</span></li>
+    <li><span>My goals for the year</span><span>4</span></li>
+    <li><span>12-month overview</span><span>5</span></li>
+    <li><span>Monthly budget <span class="pill">× 12</span></span><span>6</span></li>
+    <li><span>Expense tracker <span class="pill">× 12</span></span><span>7</span></li>
+    <li><span>My cash envelopes <span class="pill">× 12</span></span><span>8</span></li>
+    <li><span>Subscriptions & bills</span><span>9</span></li>
+    <li><span>Yearly expenses to plan for</span><span>10</span></li>
+    <li><span>Emergency fund & savings goal</span><span>11</span></li>
+    <li><span>52-week savings challenge</span><span>12</span></li>
+    <li><span>Debt payoff plan</span><span>13</span></li>
+    <li><span>No-spend calendar <span class="pill">× 12</span></span><span>14</span></li>
+    <li><span>Monthly review <span class="pill">× 12</span></span><span>15</span></li>
+  </ol>
+  <div class="grid2" style="margin-top:6mm">
+    <div class="box"><b>🖨️ Printing</b>Two files are included: <b>US Letter</b> and <b>A4</b>. To save ink, print in draft mode: everything stays readable.</div>
+    <div class="box"><b>📱 On a tablet</b>Open the PDF in GoodNotes, Notability or Xodo and write on it directly with your stylus.</div>
+  </div>
+  <div class="box"><b>⏱️ The ritual that changes everything: 15 minutes, once a week</b>Pick a fixed time (Sunday evening, for example). Log your spending for the week, check what's left in each envelope, adjust the next week. That's it.</div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>2</span></div>
+</section>
+
+<!-- 3. METHOD -->
+<section class="page">
+  <span class="kicker">The method</span>
+  <h2>Your budget in <em>5 minutes</em></h2>
+  <h3>1. The 50 / 30 / 20 rule</h3>
+  <p>Split your monthly take-home pay into three parts. It's a starting point, not a law: adjust the percentages to your situation.</p>
+  <div class="rule">
+    <div style="background:#1f3d36"><div class="n">50%</div><b>Needs</b><br><small>Rent, groceries, utilities, transportation, insurance</small></div>
+    <div style="background:#c9892b"><div class="n">30%</div><b>Wants</b><br><small>Eating out, going out, shopping, subscriptions</small></div>
+    <div style="background:#6b8f7f"><div class="n">20%</div><b>Savings & debt</b><br><small>Emergency fund, goals, debt payments</small></div>
+  </div>
+  <div class="box"><b>Example with $3,000 take-home pay</b>$1,500 for needs · $900 for wants · $600 for savings and debt. If your rent alone is over 50%, cut the "wants" first.</div>
+  <h3>2. Pay yourself first</h3>
+  <p>On payday, set up an <b>automatic transfer</b> to your savings account. Money that isn't in your checking account doesn't get spent.</p>
+  <h3>3. Cash envelopes</h3>
+  <p>Give each variable expense a fixed amount (groceries, going out, gas…). When the envelope is empty, you stop until next month. Use real cash, bank sub-accounts, or simply page 8.</p>
+  <h3>4. The emergency fund</h3>
+  <p>Before investing or treating yourself with your savings, set aside <b>3 months of essential expenses</b>. It keeps you off credit cards at the first surprise (car, fridge, dentist…).</p>
+  <h3>5. Debt: the snowball method</h3>
+  <p>Pay the minimum on everything, and put every extra dollar on the <b>smallest debt</b>. Once it's paid off, roll its payment into the next one. Every win motivates you for the next.</p>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>3</span></div>
+</section>
+
+<!-- 4. GOALS -->
+<section class="page">
+  <span class="kicker">Vision</span>
+  <h2>My goals <em>for the year</em></h2>
+  <div class="grid2 fill" style="grid-template-rows:1fr 1fr 1fr">
+    <div class="card"><div class="lab">Goal #1</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Amount · Deadline</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Goal #2</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Amount · Deadline</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Goal #3</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Amount · Deadline</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Why this matters to me</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Habits I'm stopping</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Habits I'm starting</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>4</span></div>
+</section>
+
+<!-- 5. YEAR -->
+<section class="page">
+  <span class="kicker">Overview</span>
+  <h2>My 12 <em>months</em></h2>
+  <table class="g" data-rows="12" data-first="January,February,March,April,May,June,July,August,September,October,November,December" data-tot="Year total" data-h="11" style="font-size:9.5pt">
+    <tr><th style="width:22%">Month</th><th>Income</th><th>Expenses</th><th>Saved</th><th>Left over</th><th style="width:12%">Goal ✓</th></tr>
+  </table>
+  <div class="grid2" style="margin-top:7mm">
+    <div class="card"><div class="lab">My best month and why</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">What I'll do better next year</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>5</span></div>
+</section>
+
+<!-- 6. MONTHLY BUDGET -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Monthly budget · × 12</span><h2 style="margin:0">Month: <span style="display:inline-block;width:60mm;border-bottom:1.3px solid var(--line)"></span></h2></div></div>
+  <div class="grid2">
+    <div>
+      <table class="g" data-rows="6" data-h="8.2" data-tot="Total income"><tr><th>Income</th><th style="width:30%">Planned</th><th style="width:30%">Actual</th></tr></table>
+      <table class="g" data-rows="12" data-h="8.2" data-first="Rent / mortgage,Electricity & gas,Water,Insurance,Phone / internet,Transportation,,,," data-tot="Total fixed" style="margin-top:4mm"><tr><th>Fixed bills</th><th style="width:30%">Planned</th><th style="width:30%">Actual</th></tr></table>
+    </div>
+    <div>
+      <table class="g" data-rows="13" data-h="8.2" data-first="Groceries,Gas,Eating out,Shopping,Health,Gifts,," data-tot="Total variable"><tr><th>Variable spending</th><th style="width:30%">Planned</th><th style="width:30%">Actual</th></tr></table>
+      <table class="g" data-rows="6" data-h="8.2" data-first="Emergency fund,Savings goal,Debt payment,," data-tot="Total savings" style="margin-top:4mm"><tr><th>Savings & debt</th><th style="width:30%">Planned</th><th style="width:30%">Actual</th></tr></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:5mm;background:var(--soft);border:none">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;text-align:center">
+      <div><div class="lab">Income</div><div class="line"></div></div>
+      <div><div class="lab">− Expenses</div><div class="line"></div></div>
+      <div><div class="lab">− Savings</div><div class="line"></div></div>
+      <div><div class="lab" style="color:var(--acc)">= Left over</div><div class="line"></div></div>
+    </div>
+  </div>
+  <p style="font-size:8.5pt;color:#8a90a0;margin-top:3mm">Goal: plan a "Left over" of $0. Every dollar gets a job before the month starts.</p>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>6</span></div>
+</section>
+
+<!-- 7. EXPENSE TRACKER -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Expense tracker · × 12</span><h2 style="margin:0">Where <em>my money</em> goes</h2></div><div class="lab">Month: ____________</div></div>
+  <table class="g" data-rows="29"><tr><th style="width:13%">Date</th><th>Description</th><th style="width:24%">Category</th><th style="width:16%">Amount</th><th style="width:8%">✓</th></tr></table>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>7</span></div>
+</section>
+
+<!-- 8. ENVELOPES -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Cash envelope method · × 12</span><h2 style="margin:0">My <em>envelopes</em></h2></div><div class="lab">Month: ____________</div></div>
+  <div class="grid2 fill" id="envs" style="grid-template-rows:repeat(3,1fr)"></div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>8</span></div>
+</section>
+
+<!-- 9. SUBSCRIPTIONS -->
+<section class="page">
+  <span class="kicker">Recurring payments</span>
+  <h2>My subscriptions <em>& bills</em></h2>
+  <p class="lead">List everything that leaves your account automatically. Most people find $20 to $50 a month in forgotten subscriptions.</p>
+  <table class="g" data-rows="23" data-tot="Total per month"><tr><th>Subscription</th><th style="width:14%">Day</th><th style="width:16%">Per month</th><th style="width:16%">Per year</th><th style="width:18%">Keep? ✓ / ✗</th></tr></table>
+  <div class="box" style="margin-top:5mm"><b>💡 Tip</b>For each line, ask yourself: "If I weren't subscribed, would I sign up today?" If the answer is no, cancel it.</div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>9</span></div>
+</section>
+
+<!-- 10. YEARLY -->
+<section class="page">
+  <span class="kicker">Plan ahead</span>
+  <h2>Yearly expenses <em>to plan for</em></h2>
+  <p class="lead">"Surprises" that come back every year aren't surprises. Divide their cost by 12 and set that amount aside every month.</p>
+  <table class="g" data-rows="21" data-first="Car insurance,Car maintenance & registration,Taxes,Back to school,Holiday gifts,Vacation,Birthdays,Clothing,Health (glasses, dentist),,,,," data-tot="Total to set aside"><tr><th>Expense</th><th style="width:16%">Month</th><th style="width:18%">Total cost</th><th style="width:18%">÷ 12 = per month</th></tr></table>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>10</span></div>
+</section>
+
+<!-- 11. EMERGENCY FUND -->
+<section class="page">
+  <span class="kicker">Savings</span>
+  <h2>My emergency fund <em>& my goal</em></h2>
+  <div class="grid2">
+    <div class="card"><div class="lab">My essential expenses / month</div><div class="line"></div><div class="lab" style="margin-top:4mm">× 3 months = my emergency fund</div><div class="line"></div></div>
+    <div class="card"><div class="lab">My savings goal</div><div class="line"></div><div class="lab" style="margin-top:4mm">Total amount · By when?</div><div class="line"></div></div>
+  </div>
+  <h3 style="margin-top:7mm">Color in one box each time you save 1% of your goal</h3>
+  <div class="therm" id="therm"></div>
+  <h3 style="margin-top:7mm">My deposits</h3>
+  <table class="g" data-rows="6"><tr><th style="width:22%">Date</th><th>Deposited</th><th style="width:30%">Total saved</th></tr></table>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>11</span></div>
+</section>
+
+<!-- 12. 52 WEEKS -->
+<section class="page">
+  <span class="kicker">Challenge</span>
+  <h2>The <em>52-week</em> challenge</h2>
+  <p class="lead">Week 1 you save $1, week 2 you save $2… week 52 you save $52. At the end: <b>$1,378</b> saved without thinking about it. Check off each week.</p>
+  <div class="weeks" id="weeks"></div>
+  <p style="font-size:8.5pt;color:#8a90a0;margin-top:4mm">December is tight? Do the challenge in reverse: start with $52 in January, when motivation is highest.</p>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>12</span></div>
+</section>
+
+<!-- 13. DEBT -->
+<section class="page">
+  <span class="kicker">Debt</span>
+  <h2>My <em>snowball</em> plan</h2>
+  <p class="lead">List your debts from smallest to largest. Pay the minimum on all of them, and everything else on the first line.</p>
+  <table class="g" data-rows="8"><tr><th style="width:6%">#</th><th>Loan / card</th><th style="width:16%">Balance</th><th style="width:13%">APR</th><th style="width:16%">Minimum</th><th style="width:15%">Paid off on</th></tr></table>
+  <h3 style="margin-top:6mm">Payment tracker</h3>
+  <table class="g" data-rows="17"><tr><th style="width:18%">Date</th><th>Debt</th><th style="width:20%">Amount paid</th><th style="width:20%">New balance</th></tr></table>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>13</span></div>
+</section>
+
+<!-- 14. NO SPEND -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Monthly challenge · × 12</span><h2 style="margin:0"><em>No-spend</em> calendar</h2></div><div class="lab">Month: ____________</div></div>
+  <p class="lead">Color in every day you spent nothing outside your fixed bills. Goal: beat last month's record.</p>
+  <div class="cal" id="cal"></div>
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card"><div class="lab">No-spend days</div><div class="line"></div></div>
+    <div class="card"><div class="lab">My record</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Money saved</div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>14</span></div>
+</section>
+
+<!-- 15. REVIEW -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Review · × 12</span><h2 style="margin:0">Monthly <em>review</em></h2></div><div class="lab">Month: ____________</div></div>
+  <div class="grid3">
+    <div class="card"><div class="lab">Income</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Expenses</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Saved</div><div class="line"></div></div>
+  </div>
+  <div class="grid2 fill" style="margin-top:5mm;grid-template-rows:1fr 1fr">
+    <div class="card"><div class="lab">✓ What went well</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">✗ Where I overspent</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">→ What I'll change next month</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">My money mood this month</div><div class="mood" style="margin-top:5mm">😣 😕 😐 🙂 😄</div><div class="lab" style="margin-top:6mm">My small win</div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · BUDGET PLANNER</span><span>15</span></div>
+</section>
+<script>
+document.querySelectorAll('table.g[data-rows]').forEach(t => {
+  const n = +t.dataset.rows, cols = t.rows[0].cells.length;
+  const first = (t.dataset.first || '').split(',');
+  const h = t.dataset.h;
+  for (let i = 0; i < n; i++) { const tr = t.insertRow(); if (h) tr.style.height = h + 'mm'; for (let c = 0; c < cols; c++) { const td = tr.insertCell(); if (c === 0 && first[i]) td.textContent = first[i]; } }
+  if (t.dataset.tot) { const tr = t.insertRow(); tr.className = 'tot'; for (let c = 0; c < cols; c++) tr.insertCell().textContent = c === 0 ? t.dataset.tot : ''; }
+});
+const env = document.getElementById('envs');
+['Groceries', 'Eating out', 'Gas / transportation', 'Shopping', 'Gifts', 'Unexpected'].forEach(n => {
+  env.insertAdjacentHTML('beforeend', `<div class="env"><div class="t"><span>${n}</span><span>Budget: $________</span></div>${'<div class="l"><span>date · expense</span><span>left</span></div>'.repeat(6)}<div class="l"><span>Left at end of month</span><span>$</span></div></div>`);
+});
+const th = document.getElementById('therm'); for (let i = 1; i <= 100; i++) th.insertAdjacentHTML('beforeend', `<div>${i}</div>`);
+const w = document.getElementById('weeks'); let tot = 0;
+for (let i = 1; i <= 52; i++) { tot += i; w.insertAdjacentHTML('beforeend', `<div><span class="w">W${i}</span><span class="m">$${i}</span><span style="color:#a3a8b3;font-size:7.5pt;margin-right:2mm">$${tot.toLocaleString("en-US")}</span><span class="chk"></span></div>`); }
+const cal = document.getElementById('cal');
+['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(d => cal.insertAdjacentHTML('beforeend', `<div class="d">${d}</div>`));
+for (let i = 0; i < 42; i++) cal.insertAdjacentHTML('beforeend', '<div></div>');
+</script>
+</body></html>

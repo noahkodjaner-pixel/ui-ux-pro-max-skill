@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reseller Logbook</title>
+<link rel="stylesheet" href="etsy.css">
+<style>
+:root { --main: #13343b; --acc: #ff6b4a; --acc2: #ff6b4a; --soft: #f4f1ea; --line: #e3ded3; --ink: #2a2f3a; }
+.cover { background: #13343b; color: #f4f1ea; padding: 26mm 20mm; }
+.cover h1 { color: #f4f1ea; font-size: 60pt; margin: 8mm 0 6mm; }
+.cover h1 em { color: #ff6b4a; }
+.cover .sub { font-size: 13pt; opacity: .85; max-width: 140mm; }
+.cover .x3 { position: absolute; right: 16mm; bottom: 46mm; font-family: S; font-style: italic; font-size: 190pt; line-height: 1; color: #F5B82E; }
+.cover .list { margin-top: 12mm; font-size: 11.5pt; line-height: 1.9; }
+.cover .list b { color: #ff6b4a; }
+.cover .brand { position: absolute; left: 20mm; bottom: 18mm; font-weight: 700; letter-spacing: 3px; font-size: 9pt; opacity: .7; }
+.toc { list-style: none; margin: 0; }
+.toc li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #cfc7b6; padding: 2.2mm 0; font-size: 10.5pt; }
+.toc li > span:last-child { color: var(--acc); font-weight: 700; }
+.big { font-family: S; font-size: 30pt; color: var(--main); line-height: 1; }
+.calc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.4px solid var(--line); border-radius: 4mm; overflow: hidden; margin: 3mm 0 5mm; }
+.calc > div { padding: 4mm; text-align: center; border-right: 1.4px solid var(--line); }
+.calc > div:last-child { border: none; background: var(--soft); }
+.ex td, .ex th { height: auto !important; padding: 2mm 2.5mm !important; }
+.item { border: 1.4px solid var(--line); border-radius: 4mm; padding: 3mm 4mm; }
+.item .l { border-bottom: 1px solid var(--line); height: 7mm; font-size: 7.5pt; color: #b0b4bd; display: flex; align-items: flex-end; }
+</style></head><body>
+<!-- 1. COVER -->
+<section class="page cover">
+  <span class="kicker" style="color:#F5B82E">Reseller kit · eBay, Poshmark, Depop, Mercari, Vinted</span>
+  <h1>Buy.<br>Flip.<br><em>Profit.</em></h1>
+  <p class="sub">The logbook and spreadsheet to track your inventory, calculate your profit and see what really makes you money.</p>
+  <div class="list">
+    <b>✓</b> Excel / Google Sheets tracker that does the math<br>
+    <b>✓</b> Pricing calculator and the ×3 rule<br>
+    <b>✓</b> Inventory, sales log, monthly review<br>
+    <b>✓</b> Sourcing and perfect-listing checklists
+  </div>
+  <div class="x3">×3</div>
+  <div class="brand">LE FILON</div>
+</section>
+
+<!-- 2. HOW TO -->
+<section class="page">
+  <span class="kicker">Welcome</span>
+  <h2>Your kit, <em>how it works</em></h2>
+  <p class="lead">You get two tools: a <b>spreadsheet</b> that does the math for you, and this printable <b>logbook</b> for notes in the field (thrift stores, garage sales…) away from your laptop. Use one, the other, or both.</p>
+  <ol class="toc">
+    <li><span>The ×3 rule and the calculator</span><span>3</span></li>
+    <li><span>Sourcing checklist: what to buy</span><span>4</span></li>
+    <li><span>Field sheet: today's haul <span class="pill">printable</span></span><span>5</span></li>
+    <li><span>Inventory <span class="pill">printable</span></span><span>6</span></li>
+    <li><span>Perfect listing checklist</span><span>7</span></li>
+    <li><span>Sales log <span class="pill">printable</span></span><span>8</span></li>
+    <li><span>Monthly review <span class="pill">× 12</span></span><span>9</span></li>
+    <li><span>My 12 months and tax thresholds</span><span>10</span></li>
+    <li><span>My reseller goals</span><span>11</span></li>
+  </ol>
+  <h3 style="margin-top:6mm">The spreadsheet in 3 steps</h3>
+  <div class="grid3">
+    <div class="box"><b>1. I buy</b>One row in "Inventory": item, source, date, purchase price.</div>
+    <div class="box"><b>2. I list</b>Listing price + status "Listed".</div>
+    <div class="box"><b>3. It sells</b>Status "Sold", date and price. Profit and days to sell are calculated.</div>
+  </div>
+  <div class="box"><b>🏷️ Organize your inventory</b>Give each item a number (the same as in the spreadsheet) and write it on a tag or bag. Store by category in bins. When it sells, you find the item in 10 seconds.</div>
+  <div class="box"><b>📊 The other tabs</b>"Dashboard": your numbers month by month and your thresholds. "Sources": where you make the most. "Calculator": your recommended price in one second. Works in Excel, Google Sheets and LibreOffice.</div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>2</span></div>
+</section>
+
+<!-- 3. X3 RULE -->
+<section class="page">
+  <span class="kicker">The basics</span>
+  <h2>The <em>×3</em> rule</h2>
+  <p class="lead">Before you buy, ask one question: "Can I resell this for <b>at least 3 times</b> what it costs me?" If not, leave it.</p>
+  <div class="calc">
+    <div><div class="lab">Cost (price + fees)</div><div class="big">$4</div></div>
+    <div><div class="lab">× 3</div><div class="big">=</div></div>
+    <div><div class="lab">Target selling price</div><div class="big" style="color:var(--acc)">$12</div></div>
+  </div>
+  <h3>Why ×3 and not ×1.5?</h3>
+  <ul>
+    <li>Part of your inventory won't sell, or only at a discount: the good sales have to pay for the bad ones.</li>
+    <li>Platform fees and shipping supplies eat into every sale.</li>
+    <li>Your time counts: photos, listing, messages, packing, drop-off.</li>
+    <li>Buyers make offers: list a bit higher so you keep your margin after a discount.</li>
+  </ul>
+  <h3>My paper calculator</h3>
+  <table class="g" data-rows="16"><tr><th>Item</th><th style="width:15%">Price paid</th><th style="width:15%">Fees</th><th style="width:15%">Cost</th><th style="width:16%">× 3 = target</th><th style="width:15%">Floor × 2</th></tr></table>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>3</span></div>
+</section>
+
+<!-- 4. SOURCING -->
+<section class="page">
+  <span class="kicker">In the field</span>
+  <h2>Sourcing <em>checklist</em></h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">✓ What sells well</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Known brands in good condition (athletic, denim, outdoor)</li>
+        <li><span class="chk"></span>Clean sneakers with little sole wear</li>
+        <li><span class="chk"></span>Jackets and coats (especially in fall)</li>
+        <li><span class="chk"></span>Vintage: 80s–90s, sweatshirts, team jackets</li>
+        <li><span class="chk"></span>Kids' clothes in same-size bundles</li>
+        <li><span class="chk"></span>New with tags (NWT)</li>
+        <li><span class="chk"></span>Complete games, books and collectibles</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">✗ What I leave</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Stains, holes, pilling, odors</li>
+        <li><span class="chk"></span>Broken zippers (unless I can fix them)</li>
+        <li><span class="chk"></span>Unbranded fast fashion</li>
+        <li><span class="chk"></span>Very rare sizes with no demand</li>
+        <li><span class="chk"></span>Counterfeits (banned from selling!)</li>
+        <li><span class="chk"></span>Anything that fails the ×3 test</li>
+        <li><span class="chk"></span>Things I couldn't describe properly</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Before paying: 5 checks</h3>
+  <ol>
+    <li><b>Tag</b>: are brand, size and fabric readable?</li>
+    <li><b>Light</b>: look at the item in daylight, inside and out.</li>
+    <li><b>Resale price</b>: search the item on eBay or Poshmark, filter by "Sold", and check real prices.</li>
+    <li><b>Season</b>: does it sell now, or will I store it for 6 months?</li>
+    <li><b>Haggle</b>: on a bundle, always offer one price for everything.</li>
+  </ol>
+  <h3>My best spots</h3>
+  <table class="g" data-rows="8"><tr><th style="width:30%">Place</th><th style="width:20%">Day / time</th><th>What I find there</th><th style="width:10%">Rating /5</th></tr></table>
+  <div class="box"><b>💡 Timing</b>Go early to garage sales for the best picks, or late in the day to negotiate: sellers would rather sell than pack up.</div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>4</span></div>
+</section>
+
+<!-- 5. FIELD SHEET -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Field sheet · printable</span><h2 style="margin:0">Today's <em>haul</em></h2></div></div>
+  <div class="grid3" style="margin-bottom:4mm">
+    <div class="card"><div class="lab">Date</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Place / source</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Today's budget</div><div class="line"></div></div>
+  </div>
+  <table class="g" data-rows="24" data-tot="Total spent"><tr><th style="width:6%">#</th><th>Item / brand</th><th style="width:10%">Size</th><th style="width:13%">Paid</th><th style="width:17%">Target (×3)</th><th style="width:7%">✓</th></tr></table>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>5</span></div>
+</section>
+
+<!-- 6. INVENTORY -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Inventory · printable</span><h2 style="margin:0">My <em>inventory</em></h2></div><div class="lab">Page # ______</div></div>
+  <table class="g" data-rows="28" style="font-size:8.5pt"><tr><th style="width:6%">#</th><th>Item</th><th style="width:12%">Source</th><th style="width:11%">Bought</th><th style="width:10%">Cost</th><th style="width:11%">Listed at</th><th style="width:13%">Status</th></tr></table>
+  <p style="font-size:8pt;color:#8a90a0;margin-top:2mm">Status: I = in stock · L = listed · H = on hold · S = sold. Write the # on a tag or bag so you can find the item fast.</p>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>6</span></div>
+</section>
+
+<!-- 7. PERFECT LISTING -->
+<section class="page">
+  <span class="kicker">Listing</span>
+  <h2>The perfect <em>listing</em> checklist</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">📸 Photos</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Daylight, close to a window</li>
+        <li><span class="chk"></span>Clean, neutral background</li>
+        <li><span class="chk"></span>Item ironed or steamed</li>
+        <li><span class="chk"></span>1st photo: the whole item, centered</li>
+        <li><span class="chk"></span>Photo of the tag (brand + size)</li>
+        <li><span class="chk"></span>Close-up of the fabric</li>
+        <li><span class="chk"></span>Any flaws, shown honestly</li>
+        <li><span class="chk"></span>Worn or on a hanger to show the fit</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">✍️ Text</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Title: type + brand + key detail + size</li>
+        <li><span class="chk"></span>Honest condition (NWT, like new, good…)</li>
+        <li><span class="chk"></span>Flat measurements (pit to pit, length)</li>
+        <li><span class="chk"></span>Fabric and exact color</li>
+        <li><span class="chk"></span>Words buyers search (vintage, oversized…)</li>
+        <li><span class="chk"></span>Right category and size</li>
+        <li><span class="chk"></span>Price a bit above my target</li>
+        <li><span class="chk"></span>Fast replies to messages and offers</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Title examples</h3>
+  <table class="g ex"><tr><th style="width:50%">❌ Avoid</th><th>✅ Better</th></tr>
+    <tr><td>Blue jacket</td><td>Vintage Levi's Denim Trucker Jacket Oversized · M</td></tr>
+    <tr><td>Nike shoes</td><td>Nike Air Max 90 White · Men's 9 · Excellent Condition</td></tr>
+    <tr><td>Sweater</td><td>Beige Wool Turtleneck Sweater · J.Crew · L</td></tr>
+  </table>
+  <h3>My best-selling keywords</h3>
+  <table class="g" data-rows="9"><tr><th style="width:30%">Category</th><th>Keywords that work for me</th></tr></table>
+  <div class="box"><b>📦 Shipping</b>Pack the same day and drop it off fast: quick shipping earns better reviews, and reviews sell.</div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>7</span></div>
+</section>
+
+<!-- 8. SALES LOG -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Sales log · printable</span><h2 style="margin:0">My <em>sales</em></h2></div><div class="lab">Month: ____________</div></div>
+  <table class="g" data-rows="27" data-tot="Month total" style="font-size:8.5pt"><tr><th style="width:11%">Date</th><th style="width:7%">#</th><th>Item</th><th style="width:12%">Cost</th><th style="width:12%">Sold for</th><th style="width:12%">Profit</th><th style="width:8%">×</th></tr></table>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>8</span></div>
+</section>
+
+<!-- 9. MONTHLY REVIEW -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Review · × 12</span><h2 style="margin:0">Monthly <em>review</em></h2></div><div class="lab">Month: ____________</div></div>
+  <div class="grid3">
+    <div class="card"><div class="lab">Items bought</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Money spent</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Items sold</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Revenue</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Profit</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Inventory left</div><div class="line"></div></div>
+  </div>
+  <div class="grid2 fill" style="margin-top:5mm;grid-template-rows:1fr 1fr">
+    <div class="card"><div class="lab">🏆 My best sale</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">🐌 What isn't selling (lower the price? new photos?)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">📍 My best source this month</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">→ My goal for next month</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>9</span></div>
+</section>
+
+<!-- 10. 12 MONTHS + THRESHOLDS -->
+<section class="page">
+  <span class="kicker">Overview</span>
+  <h2>My 12 months <em>& tax thresholds</em></h2>
+  <table class="g" data-rows="12" data-first="January,February,March,April,May,June,July,August,September,October,November,December" data-tot="Year total" data-h="11.5"><tr><th style="width:18%">Month</th><th>Sales</th><th>Total sales</th><th>Revenue</th><th>Total revenue</th><th>Profit</th></tr></table>
+  <div class="box" style="margin-top:5mm"><b>⚠️ Reporting thresholds to watch</b>Selling platforms report sellers to the tax office once they pass a yearly threshold. It depends on your country and it changes, so check your tax office's website each year. As a guide: <b>USA</b>: Form 1099-K above the IRS threshold · <b>UK</b>: 30 sales or about £1,700 · <b>EU</b>: 30 sales or €2,000. Watch your "Total" columns.<br><br>Being reported is not a tax: selling your own used things is usually not taxable. But <b>buying items to resell is a business</b>, and its profit must be declared.</div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>10</span></div>
+</section>
+
+<!-- 11. GOALS -->
+<section class="page">
+  <span class="kicker">Vision</span>
+  <h2>My reseller <em>goals</em></h2>
+  <div class="grid2 fill" style="grid-template-rows:auto 1fr 1fr">
+    <div class="card"><div class="lab">Target profit per month</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Hours per week I put in</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Why I'm doing this (project, dream, freedom…)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">My niche (what I want to be an expert at flipping)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">My regular sources (days, places)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Milestones: 10 sales → 50 sales → 100 sales</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · RESELLER KIT</span><span>11</span></div>
+</section>
+<script>
+document.querySelectorAll('table.g[data-rows]').forEach(t => {
+  const n = +t.dataset.rows, cols = t.rows[0].cells.length, h = t.dataset.h;
+  const first = (t.dataset.first || '').split(',');
+  for (let i = 0; i < n; i++) { const tr = t.insertRow(); if (h) tr.style.height = h + 'mm'; for (let c = 0; c < cols; c++) { const td = tr.insertCell(); if (c === 0 && first[i]) td.textContent = first[i]; } }
+  if (t.dataset.tot) { const tr = t.insertRow(); tr.className = 'tot'; const f = tr.insertCell(); f.textContent = t.dataset.tot; f.colSpan = 2; for (let c = 2; c < cols; c++) tr.insertCell(); }
+});
+</script>
+<style>.cl { list-style: none; margin-left: 0; } .cl li { margin-bottom: 2.2mm; }</style>
+</body></html>
