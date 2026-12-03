@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Pub motion « Le Filon sur Etsy » · 1080x1920 · 15 s · 128 BPM (8 mesures = 8 scènes), même bande son que le showreel.
+     Tout est dessiné sur un canvas par seek(t) : rendu image par image, déterministe. -->
+<style>
+@font-face { font-family: Geist; font-weight: 500; src: url(../ebooks/fonts/geist-sans-latin-500-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 700; src: url(../ebooks/fonts/geist-sans-latin-700-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 800; src: url(../ebooks/fonts/geist-sans-latin-800-normal.woff2); }
+@font-face { font-family: Geist; font-weight: 900; src: url(../ebooks/fonts/geist-sans-latin-900-normal.woff2); }
+@font-face { font-family: Serif; font-style: italic; src: url(../ebooks/fonts/instrument-serif-latin-400-italic.woff2); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { display: block; }
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, BPM = 128, B = 60 / BPM, BAR = 4 * B, DUR = 15;
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const COL = { gold: '#F5B82E', coral: '#ff6b4a', mint: '#7ef0c0', sky: '#6cc4ff', lilac: '#b79cff', cream: '#f4f1ea', ink: '#07090c', teal: '#13343b', pink: '#ff9ec4' };
+const PAL = [COL.gold, COL.coral, COL.mint, COL.sky, COL.lilac, COL.pink];
+const E = { lin: v => v, out: v => 1 - Math.pow(1 - v, 3), out5: v => 1 - Math.pow(1 - v, 5), in: v => v * v * v, io: v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2,
+  back: v => { const c = 1.9; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); } };
+const C = v => Math.max(0, Math.min(1, v)), L = (a, b, k) => a + (b - a) * k;
+const P = (t, t0, d, e = 'out') => E[e](C((t - t0) / d));
+function rnd(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const font = (w, s, fam = 'Geist') => fam === 'Serif' ? `italic 400 ${s}px Serif` : `${w} ${s}px Geist`;
+function T(str, px, py, o = {}) {
+  x.save(); x.font = font(o.w || 900, o.s || 100, o.f); x.textAlign = o.a || 'center'; x.textBaseline = 'middle';
+  x.letterSpacing = (o.ls || 0) + 'px'; if (o.alpha !== undefined) x.globalAlpha *= o.alpha;
+  if (o.blur) x.filter = `blur(${o.blur}px)`;
+  if (o.glow) { x.shadowColor = o.glow; x.shadowBlur = o.gb || 40; }
+  if (o.stroke) { x.lineWidth = o.lw || 3; x.strokeStyle = o.stroke; x.strokeText(str, px, py); }
+  if (o.fill !== null) { x.fillStyle = o.fill || '#fff'; x.fillText(str, px, py); }
+  x.restore();
+}
+function fit(str, w, s, maxW, ls = 0) { x.font = font(w, s); x.letterSpacing = ls + 'px'; return Math.min(s, s * maxW / x.measureText(str).width); }
+function rr(px, py, w, h, r) { x.beginPath(); x.roundRect(px, py, w, h, r); }
+const kick = t => Math.exp(-((t % B + B) % B) * 13);
+
+// ---------- pages des produits ----------
+const SRC = '../ebooks/etsy/';
+const CVS = ['CV-1-Moderne', 'CV-2-Classique', 'CV-3-Etudiant-premier-emploi', 'CV-4-Minimal', 'Lettre-de-motivation'];
+const PLAN = Array.from({ length: 15 }, (_, i) => 'planner-budget-' + (i + 1));
+const KIT = Array.from({ length: 11 }, (_, i) => 'kit-revendeur-' + (i + 1));
+const IMG = {};
+function page(name, cx, cy, w, o = {}) {
+  const im = IMG[name]; if (!im) return; const h = w * im.height / im.width;
+  x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.sx !== undefined) x.scale(o.sx, 1); if (o.alpha !== undefined) x.globalAlpha *= o.alpha;
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = o.sh ?? 40; x.shadowOffsetY = (o.sh ?? 40) * .4;
+  x.fillStyle = '#fff'; x.fillRect(-w / 2, -h / 2, w, h); x.shadowColor = 'transparent';
+  x.drawImage(im, -w / 2, -h / 2, w, h); x.restore();
+}
+function sticker(txt, cx, cy, k, col = COL.coral, r = 120) {
+  if (k <= 0) return; x.save(); x.translate(cx, cy); x.rotate(L(-1.2, -.18, k)); x.scale(k, k);
+  x.beginPath(); for (let i = 0; i < 32; i++) { const a = i / 32 * 6.283, rr2 = r * (i % 2 ? .9 : 1); x.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } x.closePath();
+  x.fillStyle = col; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 30; x.fill(); x.shadowColor = 'transparent';
+  T(txt, 0, 4, { s: r * .5, w: 900, ls: -2, fill: COL.ink }); x.restore();
+}
+
+// ---------- préparation : grain, cibles des particules ----------
+const grain = document.createElement('canvas'); grain.width = grain.height = 384;
+{ const g = grain.getContext('2d'), d = g.createImageData(384, 384), r = rnd(5); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+let PTS = [];
+function prepParticles() {
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const g = o.getContext('2d');
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '-10px';
+  g.font = '900 250px Geist'; const s = Math.min(250, 250 * 980 / g.measureText('1 378 €').width); g.font = `900 ${s}px Geist`; g.fillText('1 378 €', W / 2, H / 2 - 40);
+  const d = g.getImageData(0, 0, W, H).data, cand = [];
+  for (let yy = 0; yy < H; yy += 4) for (let xx = 0; xx < W; xx += 4) if (d[(yy * W + xx) * 4 + 3] > 128) cand.push([xx, yy]);
+  const r = rnd(9); for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+  PTS = cand.slice(0, 3200).map(([tx, ty], i) => ({ tx, ty, a: i * 2.39996, r0: 60 + r() * 800, sp: .6 + r() * 1.2, ex: (r() - .5), ey: (r() - .5), sz: 2 + r() * 2.4 }));
+}
+
+// ---------- HUD (haut de l'écran, hors des zones couvertes par TikTok) ----------
+const NAMES = ['3 KITS', 'PACK CV', 'PLANNER BUDGET', 'DÉFI 52 SEMAINES', 'KIT REVENDEUR', 'LE TABLEUR', 'EN BREF', ''];
+function hud(t, i) {
+  if (i >= 7) return;
+  x.save(); x.globalCompositeOperation = 'difference'; x.fillStyle = '#fff'; x.globalAlpha = .8;
+  x.font = '700 24px Geist'; x.letterSpacing = '5px'; x.textBaseline = 'middle';
+  x.textAlign = 'left'; x.fillText('LE FILON  ✦  SUR ETSY', 60, 150);
+  x.textAlign = 'right'; x.fillText(`0${i + 1}  /  ${NAMES[i]}`, W - 60, 150);
+  x.fillRect(60, 185, (W - 120) * (t / DUR), 4); x.globalAlpha = .3; x.fillRect(60, 185, W - 120, 4);
+  x.restore();
+}
+
+const SC = [];
+
+// 1 · ACCROCHE : 6 mots qui claquent sur les 6 coups, puis écrasement en ligne
+const HOOK = [['TON', 'CV.', COL.gold], ['TON', 'BUDGET.', COL.mint], ['TA', 'REVENTE.', COL.coral]];
+SC[0] = (lt) => {
+  x.fillStyle = COL.ink; x.fillRect(0, 0, W, H);
+  for (let k = 0; k < 4; k++) { const a = lt - k * B; if (a < 0 || a > 1.3) continue; const q = a / 1.3;
+    x.beginPath(); x.arc(W / 2, H / 2, E.out(q) * 1300, 0, 7); x.strokeStyle = k % 2 ? COL.coral : COL.gold; x.globalAlpha = (1 - q) * .8; x.lineWidth = 6 * (1 - q) + 1; x.stroke(); x.globalAlpha = 1; }
+  const dk = P(lt, 0, .3, 'back') * (1 - P(lt, .45, .2, 'in'));
+  if (dk > 0) { x.save(); x.shadowColor = COL.gold; x.shadowBlur = 60; x.fillStyle = '#fff'; x.beginPath(); x.arc(W / 2, H / 2, 16 * dk * (1 + kick(lt) * .6), 0, 7); x.fill(); x.restore(); }
+  const sq = P(lt, 1.55, .3, 'io');
+  x.save(); x.translate(W / 2, H / 2); x.scale(L(1, 1.9, sq), L(1, .01, sq)); x.translate(-W / 2, -H / 2);
+  HOOK.forEach(([small, big, col], j) => {
+    const cy = H / 2 - 380 + j * 380;
+    [[small, cy - 125, 110, '#fff'], [big, cy + 30, fit(big, 900, 260, 960, -10), col]].forEach(([wd, yy, s, c], m) => {
+      const i = j * 2 + m, ti = .47 + i * .17, k = P(lt, ti, .28, 'out5'), age = lt - ti; if (k <= 0) return;
+      x.save(); x.translate(W / 2, yy); x.scale(L(2.8, 1, k), L(2.8, 1, k)); x.rotate(L(i % 2 ? .2 : -.2, 0, k));
+      const fl = C(1 - age * 2.5);
+      T(wd, 0, 0, { s, ls: m ? -10 : 4, w: m ? 900 : 700, fill: fl > 0 && m ? '#fff' : c, blur: (1 - k) * 24, alpha: C(k * 1.5) });
+      x.restore(); });
+  });
+  x.restore();
+  if (sq > .6) { x.fillStyle = '#fff'; x.globalAlpha = sq; x.fillRect(0, H / 2 - 2, W * sq, 4); x.globalAlpha = 1; }
+};
+
+// 2 · PACK CV : bandes en défilement, titre masqué, éventail des 5 modèles, prix
+SC[1] = (lt) => {
+  x.fillStyle = COL.ink; x.fillRect(0, 0, W, H);
+  const n = 12, bh = H / n, open = P(lt, 0, .4, 'io');
+  for (let i = 0; i < n; i++) {
+    const y0 = L(H / 2, i * bh, open), hh = L(2, bh + 1, open);
+    x.fillStyle = PAL[i % PAL.length]; x.fillRect(0, y0, W, hh);
+    x.save(); x.beginPath(); x.rect(0, y0, W, hh); x.clip();
+    const dir = i % 2 ? 1 : -1, off = (dir * lt * 380 + i * 230) % 900;
+    x.font = font(900, bh * .8); x.letterSpacing = '-3px'; x.textBaseline = 'middle'; x.textAlign = 'left';
+    x.lineWidth = 2; x.strokeStyle = 'rgba(7,9,12,.35)';
+    for (let k = -2; k < 4; k++) x.strokeText('PACK CV · WORD · DOCS ·', off + k * 900 - 900, y0 + hh / 2 + 4);
+    x.restore();
+  }
+  const bk = P(lt, .3, .35, 'out5'), top = 300, bot = 1640, bw = W * bk;
+  x.fillStyle = COL.ink; x.fillRect(W / 2 - bw / 2, top, bw, bot - top);
+  x.save(); x.beginPath(); x.rect(0, top, W, bot - top); x.clip();
+  const word = 'PACK CV', s = 190; x.font = font(900, s); x.letterSpacing = '-8px';
+  const ws = [...word].map(c => x.measureText(c).width - 8), tot = ws.reduce((a, b) => a + b, 0); let cx = W / 2 - tot / 2;
+  const beat = Math.floor(lt / B);
+  [...word].forEach((c, i) => { const k = P(lt, .45 + i * .05, .45, 'out5'), inv = (beat >= 2 && (i + beat) % 2 === 0 && c !== ' ');
+    T(c, cx + ws[i] / 2, 450 + (1 - k) * 300, { s, fill: inv ? null : '#fff', stroke: inv ? '#fff' : undefined, lw: 4 }); cx += ws[i]; });
+  T('4 modèles + la lettre', W / 2, 585, { s: 64, f: 'Serif', fill: COL.gold, alpha: P(lt, .7, .3) });
+  CVS.forEach((nm, i) => { const k = P(lt, .55 + i * .09, .5, 'back'), d = i - 2;
+    page(nm, W / 2 + d * 165 * k, 1110 + Math.abs(d) * 40 + (1 - k) * 900, 400, { rot: d * .13 * k, sh: 30 }); });
+  x.restore();
+  sticker('6,90 €', 860, 1460, P(lt, 1.05, .35, 'back'), COL.coral, 125);
+  T('Word · Google Docs · A4', W / 2, 1580, { s: 34, w: 700, ls: 4, fill: 'rgba(255,255,255,.7)', alpha: P(lt, 1.1, .3) });
+  for (let i = 0; i < 8; i++) { const k = P(lt, 1.52 + i * .03, .26, 'in'); if (k <= 0) continue; x.fillStyle = COL.ink; x.fillRect(i * W / 8, 0, W / 8 + 1, H * k); }
+};
+
+// 3 · PLANNER : tunnel d'anneaux, les 15 pages du planner foncent vers la caméra, titre RVB, flash
+const STRK = (() => { const r = rnd(33); return Array.from({ length: 70 }, () => ({ a: r() * 6.283, rad: 150 + r() * 1100, z: r() * 9000, c: PAL[Math.floor(r() * 6)] })); })();
+SC[2] = (lt) => {
+  const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 1200); g.addColorStop(0, '#16202b'); g.addColorStop(1, COL.ink); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const zc = 1900 * lt + 1300 * lt * lt, Lr = 40 * 260, f = 900;
+  x.save(); x.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < 40; j++) {
+    const d = (((j * 260 - zc) % Lr) + Lr) % Lr; if (d < 30) continue; const s = f / d, al = C(1 - d / Lr) * C(d / 200);
+    const rot = j * .22 + lt * 1.6 * (j % 2 ? 1 : -1), R = 700;
+    x.fillStyle = PAL[j % 6]; x.globalAlpha = al;
+    for (let k = 0; k < 30; k++) { const a = rot + k / 30 * 6.283, px = W / 2 + Math.cos(a) * R * .75 * s, py = H / 2 + Math.sin(a) * R * 1.2 * s;
+      const sz = Math.max(1, 9 * s); x.fillRect(px - sz / 2, py - sz / 2, sz, sz); }
+  }
+  STRK.forEach(st => { const z1 = (((st.z - zc * 1.6) % 9000) + 9000) % 9000 + 60, z2 = z1 + 500, s1 = f / z1, s2 = f / z2;
+    x.strokeStyle = st.c; x.globalAlpha = C(1 - z1 / 9000) * .9; x.lineWidth = Math.max(1, 4 * s1);
+    x.beginPath(); x.moveTo(W / 2 + Math.cos(st.a) * st.rad * s1, H / 2 + Math.sin(st.a) * st.rad * s1 * 1.6); x.lineTo(W / 2 + Math.cos(st.a) * st.rad * s2, H / 2 + Math.sin(st.a) * st.rad * s2 * 1.6); x.stroke(); });
+  x.restore();
+  // pages : de loin vers la caméra
+  const pz = PLAN.map((nm, j) => ({ nm, j, d: 6200 - zc * 1.15 + j * 520 - 2600, a: j * 2.4 + .6 })).filter(p => p.d > 120 && p.d < 7000).sort((a, b) => b.d - a.d);
+  pz.forEach(p => { const s = f / p.d, rad = 520 * s;
+    page(p.nm, W / 2 + Math.cos(p.a) * rad * .85, H / 2 + Math.sin(p.a) * rad * 1.4, 560 * s, { rot: Math.sin(p.j) * .25, alpha: C(1 - p.d / 7000) * 1.6 * C((p.d - 120) / 260), sh: 20 }); });
+  const sz = 120 * Math.exp(lt * 1.05), al = C(lt * 4) * (1 - P(lt, 1.15, .45, 'in')), sp = Math.min(30, lt * lt * 12), bl = Math.max(0, (sz - 300) / 40);
+  [['PLANNER', -.52], ['BUDGET', .52]].forEach(([w, dy]) => {
+    T(w, W / 2 - sp, H / 2 + dy * sz, { s: sz, ls: -sz * .04, fill: 'rgba(255,60,90,.8)', alpha: al, blur: bl });
+    T(w, W / 2 + sp, H / 2 + dy * sz, { s: sz, ls: -sz * .04, fill: 'rgba(60,200,255,.8)', alpha: al, blur: bl });
+    T(w, W / 2, H / 2 + dy * sz, { s: sz, ls: -sz * .04, fill: '#fff', alpha: al, blur: bl }); });
+  T('15 pages + tableur Excel', W / 2, H / 2 + 330, { s: 58, f: 'Serif', fill: COL.mint, alpha: P(lt, .35, .3) * (1 - P(lt, 1.2, .3)) });
+  sticker('5,90 €', 830, 1440, P(lt, .5, .35, 'back') * (1 - P(lt, 1.25, .25, 'in')), COL.mint, 120);
+  const fl = P(lt, 1.7, .175, 'in'); if (fl > 0) { x.fillStyle = '#fff'; x.globalAlpha = fl; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+};
+
+// 4 · DÉFI 52 SEMAINES : 3 200 particules en vortex qui forment « 1 378 € » puis explosent
+SC[3] = (lt, t) => {
+  x.fillStyle = '#05070a'; x.fillRect(0, 0, W, H);
+  const ex = P(lt, 1.42, .45, 'in');
+  x.save(); x.globalCompositeOperation = 'lighter';
+  const N = PTS.length;
+  for (let i = 0; i < N; i++) {
+    const p = PTS[i], k = P(lt, .05 + (i / N) * .5, .6, 'io');
+    const a = p.a + lt * 2.6 * p.sp, rad = p.r0 * (1 - lt * .25);
+    const vx = W / 2 + Math.cos(a) * rad * .8, vy = H / 2 + Math.sin(a) * rad * 1.1;
+    let px = L(vx, p.tx, k) + Math.sin(t * 5 + i) * 1.4 * k, py = L(vy, p.ty, k) + Math.cos(t * 4 + i * 1.3) * 1.4 * k;
+    if (ex > 0) { const dx = p.tx - W / 2 + p.ex * 600, dy = p.ty - H / 2 + p.ey * 900; px += dx * ex * 2.4; py += dy * ex * 2.4; }
+    const hue = px / W; x.fillStyle = hue < .33 ? COL.gold : hue < .66 ? COL.mint : COL.sky;
+    x.globalAlpha = .9 * (1 - ex * .6); const s = p.sz * (1 + ex * 2);
+    x.fillRect(px - s / 2, py - s / 2, s, s);
+  }
+  x.restore();
+  const fl = 1 - P(lt, 0, .3); if (fl > 0) { x.fillStyle = '#fff'; x.globalAlpha = fl; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+  const tk = P(lt, .5, .4) * (1 - ex);
+  T('LE DÉFI 52 SEMAINES', W / 2, H / 2 - 290, { s: 44, w: 800, ls: 8, fill: '#fff', alpha: tk });
+  T('épargnés en un an', W / 2, H / 2 + 140, { s: 84, f: 'Serif', fill: COL.gold, alpha: P(lt, .8, .4) * (1 - ex) });
+  T('INCLUS DANS LE PLANNER', W / 2, H / 2 + 260, { s: 30, w: 700, ls: 8, fill: 'rgba(255,255,255,.6)', alpha: P(lt, 1, .3) * (1 - ex) });
+};
+
+// 5 · KIT REVENDEUR : grille qui bat la mesure, les pages du carnet se retournent sur chaque temps
+SC[4] = (lt) => {
+  x.fillStyle = COL.ink; x.fillRect(0, 0, W, H);
+  const cols = 3, rows = 5, cw = W / cols, ch = H / rows, beat = Math.floor(lt / B), bl = lt - beat * B;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const idx = r * cols + c, inK = P(lt, (c + r) * .035, .4, 'back'), outK = P(lt, 1.5 + (cols - c + r) * .03, .25, 'in'), sc = inK * (1 - outK);
+    if (sc <= 0) continue;
+    const swap = (beat + c + r) % 2 === 1, bg = PAL[(idx * 5) % 6], fg = PAL[(idx * 5 + 3) % 6];
+    x.save(); x.translate(c * cw + cw / 2, r * ch + ch / 2); x.scale(sc, sc);
+    x.fillStyle = swap ? fg : bg; x.fillRect(-cw / 2, -ch / 2, cw + 1, ch + 1);
+    if ((c + r) % 2 === 0) {
+      const fk = C(bl / .22), b2 = fk < .5 ? Math.max(0, beat - 1) : beat, pk = KIT[(idx * 3 + b2 * 5) % KIT.length];
+      page(pk, 0, 0, ch * .74 * .707, { sx: Math.max(.02, Math.abs(Math.cos(fk * Math.PI))), rot: ((c - 1) * .06), sh: 24 });
+    } else {
+      const rot = (beat + E.back(C(bl / .3))) * Math.PI / 2 * ((c + r) % 2 ? 1 : -1), pul = 1 + kick(lt) * .12;
+      x.rotate(rot); x.scale(pul, pul); x.fillStyle = swap ? bg : fg; const m = Math.min(cw, ch) * .34, type = (c * 3 + r * 5) % 4;
+      x.beginPath();
+      if (type === 0) x.arc(0, 0, m, 0, 7);
+      else if (type === 1) x.rect(-m * .85, -m * .85, m * 1.7, m * 1.7);
+      else if (type === 2) { x.moveTo(0, -m); x.lineTo(m, m * .8); x.lineTo(-m, m * .8); x.closePath(); }
+      else { x.moveTo(-m, -m); x.arc(-m, -m, m * 2, 0, Math.PI / 2); x.closePath(); }
+      x.fill();
+    }
+    x.restore();
+  }
+  const bk = P(lt, .3, .35, 'out5') * (1 - P(lt, 1.5, .25, 'in'));
+  if (bk > 0) { x.fillStyle = COL.ink; x.fillRect(W * (1 - bk), H / 2 - 230, W, 460);
+    const s = 1 + kick(lt) * .04, o = (1 - bk) * 500;
+    T('KIT', W / 2 + o, H / 2 - 105, { s: 150 * s, ls: -6, fill: COL.coral, alpha: bk });
+    T('REVENDEUR', W / 2 + o, H / 2 + 35, { s: fit('REVENDEUR', 900, 170, 960, -6) * s, ls: -6, fill: COL.cream, alpha: bk });
+    T('Vinted · Leboncoin · eBay', W / 2 + o, H / 2 + 160, { s: 52, f: 'Serif', fill: COL.gold, alpha: bk }); }
+};
+
+// 6 · LE TABLEUR : cartes animées (marge, ventes, stock, alerte des seuils)
+SC[5] = (lt) => {
+  x.fillStyle = '#0a0e13'; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,255,255,.05)'; for (let yy = 40; yy < H; yy += 40) for (let xx = 40; xx < W; xx += 40) x.fillRect(xx, yy, 2, 2);
+  T('LE TABLEUR CALCULE TOUT SEUL', W / 2, 290, { s: 38, w: 800, ls: 6, fill: '#fff', alpha: P(lt, 0, .3) * (1 - P(lt, 1.6, .25, 'in')) });
+  const card = (i, px, py, w, h, lbl) => { const k = P(lt, .05 + i * .08, .55, 'back'), o = P(lt, 1.6 + i * .03, .25, 'in');
+    x.save(); x.globalAlpha = C(k * 2) * (1 - o); x.translate(px + w / 2, py + h / 2 + (1 - k) * 160 - o * 80); x.scale(L(.8, 1, k), L(.8, 1, k)); x.translate(-w / 2, -h / 2);
+    rr(0, 0, w, h, 30); x.fillStyle = '#121922'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 2; x.stroke();
+    T(lbl, 44, 62, { s: 24, w: 700, ls: 6, a: 'left', fill: 'rgba(255,255,255,.5)' }); };
+  // marge
+  card(0, 70, 370, 940, 380, 'MARGE SUR UN ARTICLE');
+  T('+' + Math.round(27 * P(lt, .3, .9, 'out')) + ' €', 44, 215, { s: 170, w: 900, ls: -6, a: 'left', fill: COL.mint });
+  const mk = P(lt, .5, .9, 'out');
+  T('×' + (1 + 1.8 * mk).toFixed(1).replace('.', ','), 896, 215, { s: 130, w: 900, ls: -4, a: 'right', fill: COL.gold });
+  T('acheté 15 € · vendu 42 €', 44, 325, { s: 40, f: 'Serif', a: 'left', fill: 'rgba(255,255,255,.7)' });
+  x.restore();
+  // ventes par mois
+  card(1, 70, 790, 940, 500, 'VENTES PAR MOIS');
+  [.3, .42, .38, .55, .5, .66, .6, .78, .72, .88, .84, 1].forEach((v, i) => { const k = P(lt, .25 + i * .05, .55, 'back'), bh = 330 * v * k;
+    const g = x.createLinearGradient(0, 450 - bh, 0, 450); g.addColorStop(0, COL.gold); g.addColorStop(1, COL.coral);
+    rr(48 + i * 72, 450 - Math.max(bh, 0), 48, Math.max(bh, 0), 10); x.fillStyle = g; x.fill(); });
+  x.restore();
+  // stock vendu
+  card(2, 70, 1330, 450, 330, 'STOCK VENDU');
+  const rk = P(lt, .4, 1, 'io');
+  x.lineWidth = 24; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(225, 195, 90, 0, 7); x.stroke();
+  x.strokeStyle = COL.lilac; x.beginPath(); x.arc(225, 195, 90, -Math.PI / 2, -Math.PI / 2 + 6.283 * .72 * rk); x.stroke();
+  T(Math.round(72 * rk) + '%', 225, 199, { s: 52, w: 800 });
+  x.restore();
+  // alerte des seuils
+  card(3, 560, 1330, 450, 330, 'SEUIL 30 VENTES');
+  const ak = P(lt, .45, 1, 'out'), nv = Math.round(24 * ak);
+  T(nv + ' / 30', 44, 165, { s: 92, w: 900, ls: -3, a: 'left', fill: nv >= 24 ? COL.coral : '#fff' });
+  rr(44, 240, 362, 16, 8); x.fillStyle = 'rgba(255,255,255,.1)'; x.fill(); rr(44, 240, 362 * .8 * ak, 16, 8); x.fillStyle = COL.coral; x.fill();
+  if (ak > .95) T('⚠ ALERTE', 44, 290, { s: 26, w: 800, ls: 4, a: 'left', fill: COL.coral, alpha: .6 + kick(lt) * .4 });
+  x.restore();
+};
+
+// 7 · EN BREF : 8 coupes d'un demi-temps avec glitch RVB
+const CUTS = [
+  { st: 'prod', img: CVS[0], lbl: 'PACK CV', p: '6,90 €', bg: COL.gold }, { st: 'prod', img: PLAN[0], lbl: 'PLANNER', p: '5,90 €', bg: COL.mint },
+  { st: 'prod', img: KIT[0], lbl: 'KIT REVENDEUR', p: '7,90 €', bg: COL.coral }, { st: 'extrude', w: 'WORD', bg: COL.sky, fg: COL.cream },
+  { st: 'glitch', w: 'EXCEL', bg: '#000', fg: '#fff' }, { st: 'serif', w: 'Sheets', bg: COL.lilac, fg: COL.ink },
+  { st: 'stack', w: 'PDF', bg: COL.cream, fg: COL.ink }, { st: 'type', w: 'IMMÉDIAT', bg: '#fff', fg: COL.ink }];
+SC[6] = (lt, t) => {
+  const hb = B / 2, ci = Math.min(7, Math.floor(lt / hb)), cl = lt - ci * hb, cu = CUTS[ci], z = L(1.12, 1, P(cl, 0, hb, 'out'));
+  x.fillStyle = cu.bg; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+  if (cu.st === 'prod') { T(cu.lbl, W / 2, 430, { s: fit(cu.lbl, 900, 110, 940, -4), ls: -4, fill: COL.ink });
+    page(cu.img, W / 2, 900, 520, { rot: (ci - 1) * .07, sh: 50 }); T(cu.p, W / 2, 1440, { s: 230, ls: -10, fill: COL.ink }); }
+  if (cu.st === 'extrude') { for (let k = 34; k > 0; k--) T(cu.w, W / 2 + k * 3, H / 2 + k * 3, { s: 300, ls: -12, fill: `rgb(20,${70 - k},${120 - k * 2})` }); T(cu.w, W / 2, H / 2, { s: 300, ls: -12, fill: cu.fg }); }
+  if (cu.st === 'glitch') { const r = rnd(Math.floor(t * 60));
+    T(cu.w, W / 2 - 16, H / 2, { s: 300, ls: -12, fill: 'rgba(255,40,80,.9)' }); T(cu.w, W / 2 + 16, H / 2, { s: 300, ls: -12, fill: 'rgba(40,220,255,.9)' }); T(cu.w, W / 2, H / 2, { s: 300, ls: -12, fill: '#fff' });
+    for (let k = 0; k < 9; k++) { const sy = H / 2 - 200 + r() * 400, sh = 8 + r() * 40, dx = (r() - .5) * 140; x.drawImage(cv, 0, sy, W, sh, dx, sy, W, sh); } }
+  if (cu.st === 'serif') { T('Google', W / 2, H / 2 - 160, { s: 200, f: 'Serif', fill: cu.fg }); T(cu.w, W / 2, H / 2 + 60, { s: 300, f: 'Serif', fill: cu.fg, ls: -4 }); }
+  if (cu.st === 'stack') { for (let k = -3; k <= 3; k++) T(cu.w, W / 2, H / 2 + k * 250, { s: 330, ls: -12, fill: k === 0 ? cu.fg : null, stroke: k ? cu.fg : undefined, lw: 3 }); }
+  if (cu.st === 'type') { T('TÉLÉCHARGEMENT', W / 2, H / 2 - 150, { s: 80, w: 800, ls: 4, fill: COL.coral });
+    const s = fit(cu.w, 900, 200, 860, -8), n = Math.min(cu.w.length, Math.floor(C(cl / (hb * .7)) * (cu.w.length + 1)));
+    x.font = font(900, s); x.letterSpacing = '-8px'; const full = x.measureText(cu.w).width;
+    T(cu.w.slice(0, n), W / 2 - full / 2, H / 2 + 20, { s, ls: -8, a: 'left', fill: cu.fg }); x.font = font(900, s); x.letterSpacing = '-8px';
+    const wn = x.measureText(cu.w.slice(0, n)).width; x.fillStyle = COL.coral; x.fillRect(W / 2 - full / 2 + wn + 8, H / 2 - 70, 14, 180); }
+  x.restore();
+  if (cl < 2 / 60) { const r = rnd(ci * 13 + 1); for (let k = 0; k < 14; k++) { const sy = r() * H, sh = 10 + r() * 90; x.drawImage(cv, 0, sy, W, sh, (r() - .5) * 260, sy, W, sh); } }
+};
+
+// 8 · MARQUE : lignes qui convergent, logo tracé, étincelles, les 3 produits, appel à l'action
+const SPARK = (() => { const r = rnd(77); return Array.from({ length: 90 }, () => ({ a: r() * 6.283, v: 300 + r() * 800, c: PAL[Math.floor(r() * 6)], s: 2 + r() * 4 })); })();
+SC[7] = (lt) => {
+  const g = x.createRadialGradient(W / 2, 560, 0, W / 2, 560, 1200); g.addColorStop(0, '#132a30'); g.addColorStop(1, '#040607'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = 540, sc = 3.2, lk = P(lt, 0, .45, 'io');
+  [[0, cy], [W, cy], [cx, 0], [cx, H]].forEach(([sx, sy], i) => { x.strokeStyle = PAL[i]; x.globalAlpha = 1 - P(lt, .45, .2); x.lineWidth = 3;
+    x.beginPath(); x.moveTo(sx, sy); x.lineTo(L(sx, cx, lk), L(sy, cy, lk)); x.stroke(); x.globalAlpha = 1; });
+  const dk = P(lt, .35, .55, 'io');
+  if (dk > 0) { x.save(); x.translate(cx - 50 * sc, cy - 50 * sc); x.scale(sc, sc);
+    const gr = x.createLinearGradient(0, 0, 100, 100); gr.addColorStop(0, '#FFE08A'); gr.addColorStop(.5, '#F5B82E'); gr.addColorStop(1, '#D48A0C');
+    x.strokeStyle = gr; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = COL.gold; x.shadowBlur = 30;
+    const p1 = new Path2D('M18 74 L38 56 L50 64 L80 28'), p2 = new Path2D('M66 26 H82 V42');
+    if (dk > .02) { x.setLineDash([140 * dk, 200]); x.stroke(p1); } const d2 = C((dk - .6) / .4); if (d2 > .03) { x.setLineDash([32 * d2, 60]); x.stroke(p2); } x.restore(); }
+  const se = lt - .9; if (se > 0 && se < 1) { x.save(); x.globalCompositeOperation = 'lighter';
+    SPARK.forEach(s => { const d = s.v * E.out(se); x.fillStyle = s.c; x.globalAlpha = 1 - se; x.beginPath(); x.arc(cx + 110 + Math.cos(s.a) * d, cy - 80 + Math.sin(s.a) * d, s.s * (1 - se), 0, 7); x.fill(); }); x.restore(); }
+  const nk = P(lt, .5, .6, 'out5');
+  T('LE FILON', cx, 840, { s: 150, w: 800, ls: L(110, -4, nk), alpha: nk, blur: (1 - nk) * 22 });
+  T('DISPO SUR ETSY', cx, 950, { s: 40, w: 800, ls: 14, fill: COL.gold, alpha: P(lt, .75, .4, 'out5') });
+  [CVS[0], PLAN[0], KIT[0]].forEach((nm, i) => { const k = P(lt, .8 + i * .08, .45, 'back');
+    page(nm, cx + (i - 1) * 300 * k, 1240 + (1 - k) * 500, 230, { rot: (i - 1) * .08, alpha: C(k * 2), sh: 30 }); });
+  const ck = P(lt, 1.15, .35, 'back');
+  if (ck > 0) { x.save(); x.translate(cx, 1530); x.scale(ck, ck); rr(-300, -62, 600, 124, 62); x.fillStyle = COL.gold; x.fill();
+    T('LIEN EN BIO  ↗', 0, 4, { s: 46, w: 900, ls: 2, fill: COL.ink }); x.restore(); }
+  const fo = P(lt, BAR - .25, .25, 'in'); if (fo > 0) { x.fillStyle = '#000'; x.globalAlpha = fo; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+};
+
+// ---------- moteur ----------
+function seek(t) {
+  t = Math.min(t, DUR - 1e-4);
+  const i = Math.min(7, Math.floor(t / BAR)), lt = t - i * BAR;
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  const amp = [6, 8, 10, 4, 10, 3, 0, 0][i] * kick(t), r = rnd(Math.floor(t * 60) + 1);
+  x.translate((r() - .5) * amp, (r() - .5) * amp);
+  SC[i](lt, t);
+  x.restore();
+  const v = x.createRadialGradient(W / 2, H / 2, W * .5, W / 2, H / 2, H * .7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  x.save(); x.globalAlpha = .07; x.globalCompositeOperation = 'overlay'; const gx = Math.floor(r() * 384), gy = Math.floor(r() * 384);
+  for (let yy = -gy; yy < H; yy += 384) for (let xx = -gx; xx < W; xx += 384) x.drawImage(grain, xx, yy); x.restore();
+  hud(t, i);
+}
+async function ready() {
+  await document.fonts.ready; await Promise.all(['900 10px Geist', '800 10px Geist', '700 10px Geist', '500 10px Geist', 'italic 10px Serif'].map(f => document.fonts.load(f)));
+  await Promise.all([...CVS, ...PLAN, ...KIT].map(nm => new Promise((ok, ko) => { const im = new Image(); im.onload = () => { IMG[nm] = im; ok(); }; im.onerror = () => ko(new Error('image ' + nm)); im.src = SRC + nm + '.jpg'; })));
+  prepParticles(); seek(0);
+}
+</script>
+</body></html>
