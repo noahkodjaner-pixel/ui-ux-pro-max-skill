@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pack CV · mode d'emploi</title>
+<link rel="stylesheet" href="etsy.css">
+<style>
+:root { --main: #13343b; --acc: #D48A0C; --acc2: #D48A0C; --soft: #f4f1ea; --line: #e3ded3; --ink: #2a2f3a; }
+.cover { background: #f4f1ea; padding: 26mm 20mm; }
+.cover h1 { font-size: 56pt; margin: 8mm 0 6mm; }
+.cover .sub { font-size: 13pt; color: #555c6a; max-width: 145mm; }
+.cover .thumbs { position: absolute; left: 20mm; right: 20mm; bottom: 34mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.cover .thumbs img { width: 100%; border-radius: 2mm; box-shadow: 0 4mm 10mm rgba(19,52,59,.18); border: 1px solid #e3ded3; }
+.cover .brand { position: absolute; left: 20mm; bottom: 16mm; font-weight: 700; letter-spacing: 3px; font-size: 9pt; color: #13343b; }
+.model { display: grid; grid-template-columns: 38mm 1fr; gap: 5mm; align-items: center; margin-bottom: 4.5mm; }
+.model img { width: 100%; border: 1px solid var(--line); border-radius: 1.5mm; }
+.model b { color: var(--main); font-size: 11.5pt; }
+.steps { counter-reset: s; list-style: none; margin: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2.6mm; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: .3mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--main); color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+table.t { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 2mm 0 4mm; }
+table.t th { background: var(--main); color: #fff; text-align: left; padding: 2mm 3mm; font-size: 8.5pt; }
+table.t td { padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bad { color: #c0392b; } .good { color: #1e8449; }
+.cl { list-style: none; margin-left: 0; } .cl li { margin-bottom: 2.4mm; }
+.mail { border: 1.4px solid var(--line); border-radius: 3mm; padding: 4mm 5mm; font-size: 9.8pt; background: #fff; }
+</style></head><body>
+
+<!-- 1. COUVERTURE -->
+<section class="page cover">
+  <span class="kicker">Pack CV · Word & Google Docs</span>
+  <h1>Ton CV,<br><em>prêt</em> en 30 min.</h1>
+  <p class="sub">4 modèles de CV modernes + 1 lettre de motivation, entièrement modifiables. Et ce mode d'emploi pour les remplir comme un pro.</p>
+  <div class="thumbs"><img src="apercus/CV-1-Moderne.png"><img src="apercus/CV-2-Classique.png"><img src="apercus/CV-3-Etudiant-premier-emploi.png"><img src="apercus/CV-4-Minimal.png"></div>
+  <div class="brand">LE FILON</div>
+</section>
+
+<!-- 2. OUVRIR ET MODIFIER -->
+<section class="page">
+  <span class="kicker">Étape 1</span>
+  <h2>Ouvrir et <em>modifier</em> tes modèles</h2>
+  <p class="lead">Tes fichiers sont au format <b>.docx</b>. Ils s'ouvrent dans Word, Google Docs, Pages et LibreOffice. Pas besoin d'acheter de logiciel.</p>
+  <div class="grid2">
+    <div class="box"><b>💻 Avec Word</b><ol class="steps"><li>Double-clique sur le fichier.</li><li>Clique sur « Activer la modification » si Word le demande.</li><li>Remplace le texte d'exemple par le tien.</li><li>Fichier › Enregistrer sous › <b>PDF</b>.</li></ol></div>
+    <div class="box"><b>🌐 Avec Google Docs (gratuit)</b><ol class="steps"><li>Va sur Google Drive › Nouveau › Importer un fichier.</li><li>Clic droit sur le fichier › Ouvrir avec › Google Docs.</li><li>Modifie le texte.</li><li>Fichier › Télécharger › <b>PDF</b>.</li></ol></div>
+    <div class="box"><b>📱 Sur téléphone</b>Installe l'appli gratuite Google Docs ou Word, puis ouvre le fichier depuis tes téléchargements. Pratique pour les petites retouches, mais un ordinateur reste plus confortable.</div>
+    <div class="box"><b>🍎 Sur Mac</b>Pages ouvre les fichiers .docx. Fichier › Exporter vers › PDF. Tu peux aussi utiliser Google Docs.</div>
+  </div>
+  <h3>Ajouter ta photo (facultatif)</h3>
+  <p>Clique dans le cadre « Ta photo », supprime le texte, puis Insertion › Image. Choisis une photo nette, souriante, sur fond clair, cadrée des épaules à la tête. Pas de selfie de soirée ni de photo de vacances.</p>
+  <div class="box"><b>⚠️ Envoie toujours ton CV en PDF</b>Un fichier Word peut s'afficher différemment chez le recruteur (polices, décalages). Le PDF garde ta mise en page intacte. Nomme-le <b>CV-Prenom-Nom.pdf</b>, jamais « cv final v3 ».</div>
+  <div class="foot"><span>LE FILON · PACK CV</span><span>2</span></div>
+</section>
+
+<!-- 3. CHOISIR SON MODELE -->
+<section class="page">
+  <span class="kicker">Étape 2</span>
+  <h2>Choisir <em>ton modèle</em></h2>
+  <div class="model"><img src="apercus/CV-1-Moderne.png"><div><b>1 · Moderne</b><br>Colonne latérale colorée avec contact, compétences et langues. Idéal pour la <b>vente, le commerce, l'accueil, l'hôtellerie, l'administratif</b>. Le plus polyvalent : dans le doute, prends celui-là.</div></div>
+  <div class="model"><img src="apercus/CV-2-Classique.png"><div><b>2 · Classique</b><br>Une colonne, élégant et sobre. Parfait pour les <b>métiers sérieux</b> : comptabilité, banque, juridique, fonction publique, santé. Très bien lu par les logiciels de tri (ATS).</div></div>
+  <div class="model"><img src="apercus/CV-3-Etudiant-premier-emploi.png"><div><b>3 · Étudiant / premier emploi</b><br>La formation passe en premier, et les jobs d'été, le bénévolat et les projets sont mis en valeur. Pour un <b>job étudiant, un stage, une alternance ou un premier CDI</b>.</div></div>
+  <div class="model"><img src="apercus/CV-4-Minimal.png"><div><b>4 · Minimal</b><br>Titres à gauche, beaucoup d'espace, très lisible. Pour les <b>profils expérimentés</b>, le digital, le marketing, la tech, les postes de cadre.</div></div>
+  <div class="foot"><span>LE FILON · PACK CV</span><span>3</span></div>
+</section>
+
+<!-- 4. REMPLIR -->
+<section class="page">
+  <span class="kicker">Étape 3</span>
+  <h2>Remplir chaque <em>rubrique</em></h2>
+  <p class="lead">Un recruteur lit un CV en quelques secondes. Chaque ligne doit lui donner une raison de t'appeler.</p>
+  <h3>Le titre : le poste que tu vises</h3>
+  <p>Reprends l'intitulé exact de l'annonce. <span class="bad">« Curriculum vitae »</span> → <span class="good">« Conseillère de vente · prêt-à-porter »</span>.</p>
+  <h3>Le profil : 3 lignes</h3>
+  <p>Qui tu es + ta meilleure preuve + ce que tu cherches. Adapte-le à chaque candidature (2 minutes).</p>
+  <h3>Les expériences : des résultats, pas des tâches</h3>
+  <table class="t"><tr><th style="width:45%">❌ Une tâche</th><th>✅ Un résultat</th></tr>
+    <tr><td>Mise en rayon</td><td>Mise en rayon de 3 arrivages par semaine, rayon toujours prêt à l'ouverture</td></tr>
+    <tr><td>Gestion de la caisse</td><td>Caisse et fermeture seul(e) dès le 2e mois</td></tr>
+    <tr><td>Relances clients</td><td>Délai de paiement réduit de 58 à 41 jours</td></tr>
+    <tr><td>Animation des réseaux sociaux</td><td>Compte Instagram passé de 400 à 2 200 abonnés en 6 mois</td></tr>
+  </table>
+  <p><b>La formule :</b> verbe d'action + ce que tu as fait + un chiffre (combien, combien de fois, quel résultat).</p>
+  <h3>Pas d'expérience ? Mets ça à la place</h3>
+  <p>Jobs d'été, babysitting, bénévolat, club de sport, projets d'école, délégué de classe, petite activité de revente… Tout ce qui prouve que tu es <b>fiable, ponctuel et capable d'apprendre</b>.</p>
+  <h3>Passer les logiciels de tri (ATS)</h3>
+  <p>Beaucoup d'entreprises filtrent les CV avec un logiciel. Reprends les <b>mots-clés de l'annonce</b> tels quels (« gestion des stocks », « Excel », « permis B ») dans ton profil et tes compétences. Les modèles du pack utilisent du vrai texte, lisible par ces logiciels.</p>
+  <div class="foot"><span>LE FILON · PACK CV</span><span>4</span></div>
+</section>
+
+<!-- 5. LETTRE + MAIL -->
+<section class="page">
+  <span class="kicker">Étape 4</span>
+  <h2>La lettre et <em>le mail</em></h2>
+  <h3>La lettre en 4 paragraphes</h3>
+  <ol class="steps">
+    <li><b>Eux</b> : ce que tu as compris de leur entreprise et de leur besoin.</li>
+    <li><b>Toi</b> : une preuve chiffrée que tu sais répondre à ce besoin.</li>
+    <li><b>Nous</b> : pourquoi cette entreprise-là, et ce que tu vas lui apporter.</li>
+    <li><b>La suite</b> : tu demandes un entretien et tu donnes tes disponibilités.</li>
+  </ol>
+  <p>Le modèle du pack suit exactement cette structure. Garde-la courte : <b>une demi-page à trois quarts de page</b>.</p>
+  <h3>Le mail de candidature</h3>
+  <div class="mail"><b>Objet :</b> Candidature – Conseillère de vente – Camille Laurent<br><br>
+  Bonjour Madame Renard,<br><br>
+  Je vous adresse ma candidature pour le poste de conseillère de vente publié sur Indeed. Vous trouverez en pièces jointes mon CV et ma lettre de motivation.<br><br>
+  Depuis 3 ans en boutique de mode, j'ai fait progresser le panier moyen de mon magasin de 12 %. Je serais ravie d'en discuter avec vous lors d'un entretien.<br><br>
+  Bien cordialement,<br>Camille Laurent · 0470 12 34 56</div>
+  <h3>La relance (7 à 10 jours après)</h3>
+  <div class="mail">Bonjour Madame Renard, je me permets de revenir vers vous au sujet de ma candidature au poste de conseillère de vente envoyée le 3 décembre. Ce poste m'intéresse toujours beaucoup et je reste disponible pour un entretien. Bien cordialement, Camille Laurent</div>
+  <h3>Bonus : prépare ces 3 questions d'entretien</h3>
+  <table class="t"><tr><th style="width:42%">La question</th><th>Comment y répondre</th></tr>
+    <tr><td>Présentez-vous.</td><td>2 minutes : ton parcours en 3 étapes, ta meilleure réussite, pourquoi ce poste.</td></tr>
+    <tr><td>Pourquoi nous ?</td><td>Un détail précis sur l'entreprise (produit, valeurs, actualité) + le lien avec toi.</td></tr>
+    <tr><td>Avez-vous des questions ?</td><td>Toujours oui : « À quoi ressemble une journée type ? », « Quelle est la suite du processus ? »</td></tr>
+  </table>
+  <div class="foot"><span>LE FILON · PACK CV</span><span>5</span></div>
+</section>
+
+<!-- 6. CHECKLIST -->
+<section class="page">
+  <span class="kicker">Avant d'envoyer</span>
+  <h2>La checklist <em>finale</em></h2>
+  <ul class="cl" style="font-size:11pt">
+    <li><span class="chk"></span>Le titre reprend l'intitulé du poste de l'annonce</li>
+    <li><span class="chk"></span>Mon CV tient sur une page</li>
+    <li><span class="chk"></span>Chaque expérience a au moins un résultat chiffré</li>
+    <li><span class="chk"></span>J'ai repris 3 à 5 mots-clés de l'annonce</li>
+    <li><span class="chk"></span>Mon email est sérieux (prenom.nom@…)</li>
+    <li><span class="chk"></span>Mon numéro de téléphone est correct et ma messagerie est propre</li>
+    <li><span class="chk"></span>Les dates sont du plus récent au plus ancien</li>
+    <li><span class="chk"></span>Zéro faute : j'ai relu à voix haute ou fait relire</li>
+    <li><span class="chk"></span>J'ai supprimé tout le texte d'exemple et les cadres inutilisés</li>
+    <li><span class="chk"></span>Ma photo (si je la mets) est pro et nette</li>
+    <li><span class="chk"></span>Le fichier est en PDF et s'appelle CV-Prenom-Nom.pdf</li>
+    <li><span class="chk"></span>Ma lettre cite le nom de l'entreprise et le poste</li>
+    <li><span class="chk"></span>J'ai noté la date d'envoi pour relancer dans 7 à 10 jours</li>
+  </ul>
+  <div class="box" style="margin-top:6mm"><b>🎯 Le test des 7 secondes</b>Montre ton CV à quelqu'un pendant 7 secondes, puis cache-le. Demande-lui : « Quel poste je vise ? Qu'est-ce que je sais faire ? » S'il ne sait pas répondre, renforce ton titre et ton profil.</div>
+  <div class="box"><b>Bonne chance pour tes candidatures !</b>Si le pack t'a aidé, un avis sur Etsy aide énormément notre petite boutique. Merci 🙏<br><span style="font-size:8.5pt;color:#8a90a0">© Le Filon · usage personnel uniquement. Revente et partage des fichiers interdits.</span></div>
+  <div class="foot"><span>LE FILON · PACK CV</span><span>6</span></div>
+</section>
+</body></html>

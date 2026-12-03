@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Carnet du revendeur</title>
+<link rel="stylesheet" href="etsy.css">
+<style>
+:root { --main: #13343b; --acc: #ff6b4a; --acc2: #ff6b4a; --soft: #f4f1ea; --line: #e3ded3; --ink: #2a2f3a; }
+.cover { background: #13343b; color: #f4f1ea; padding: 26mm 20mm; }
+.cover h1 { color: #f4f1ea; font-size: 60pt; margin: 8mm 0 6mm; }
+.cover h1 em { color: #ff6b4a; }
+.cover .sub { font-size: 13pt; opacity: .85; max-width: 140mm; }
+.cover .x3 { position: absolute; right: 16mm; bottom: 46mm; font-family: S; font-style: italic; font-size: 190pt; line-height: 1; color: #F5B82E; }
+.cover .list { margin-top: 12mm; font-size: 11.5pt; line-height: 1.9; }
+.cover .list b { color: #ff6b4a; }
+.cover .brand { position: absolute; left: 20mm; bottom: 18mm; font-weight: 700; letter-spacing: 3px; font-size: 9pt; opacity: .7; }
+.toc { list-style: none; margin: 0; }
+.toc li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #cfc7b6; padding: 2.2mm 0; font-size: 10.5pt; }
+.toc li > span:last-child { color: var(--acc); font-weight: 700; }
+.big { font-family: S; font-size: 30pt; color: var(--main); line-height: 1; }
+.calc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.4px solid var(--line); border-radius: 4mm; overflow: hidden; margin: 3mm 0 5mm; }
+.calc > div { padding: 4mm; text-align: center; border-right: 1.4px solid var(--line); }
+.calc > div:last-child { border: none; background: var(--soft); }
+.ex td, .ex th { height: auto !important; padding: 2mm 2.5mm !important; }
+.item { border: 1.4px solid var(--line); border-radius: 4mm; padding: 3mm 4mm; }
+.item .l { border-bottom: 1px solid var(--line); height: 7mm; font-size: 7.5pt; color: #b0b4bd; display: flex; align-items: flex-end; }
+</style></head><body>
+
+<!-- 1. COUVERTURE -->
+<section class="page cover">
+  <span class="kicker" style="color:#F5B82E">Kit du revendeur · Vinted & seconde main</span>
+  <h1>Achète.<br>Revends.<br><em>Compte.</em></h1>
+  <p class="sub">Le carnet et le tableur pour suivre ton stock, calculer ta marge et savoir ce qui te rapporte vraiment.</p>
+  <div class="list">
+    <b>✓</b> Tableur Excel / Google Sheets qui calcule tout<br>
+    <b>✓</b> Calculateur de prix et règle du ×3<br>
+    <b>✓</b> Inventaire, journal des ventes, bilan du mois<br>
+    <b>✓</b> Checklists sourcing et annonce parfaite
+  </div>
+  <div class="x3">×3</div>
+  <div class="brand">LE FILON</div>
+</section>
+
+<!-- 2. MODE D'EMPLOI -->
+<section class="page">
+  <span class="kicker">Bienvenue</span>
+  <h2>Ton kit, <em>mode d'emploi</em></h2>
+  <p class="lead">Tu as deux outils : un <b>tableur</b> qui fait les calculs à ta place, et ce <b>carnet</b> à imprimer pour noter sur le terrain (vide-grenier, Emmaüs…) quand tu n'as pas ton ordi. Utilise l'un, l'autre, ou les deux.</p>
+  <ol class="toc">
+    <li><span>La règle du ×3 et le calculateur</span><span>3</span></li>
+    <li><span>Checklist sourcing : quoi acheter</span><span>4</span></li>
+    <li><span>Fiche terrain : mes achats du jour <span class="pill">à imprimer</span></span><span>5</span></li>
+    <li><span>Inventaire du stock <span class="pill">à imprimer</span></span><span>6</span></li>
+    <li><span>Checklist de l'annonce parfaite</span><span>7</span></li>
+    <li><span>Journal des ventes <span class="pill">à imprimer</span></span><span>8</span></li>
+    <li><span>Bilan du mois <span class="pill">× 12</span></span><span>9</span></li>
+    <li><span>Mes 12 mois et mes seuils</span><span>10</span></li>
+    <li><span>Mes objectifs de revendeur</span><span>11</span></li>
+  </ol>
+  <h3 style="margin-top:6mm">Le tableur en 3 gestes</h3>
+  <div class="grid3">
+    <div class="box"><b>1. J'achète</b>Une ligne dans « Stock » : article, source, date, prix d'achat.</div>
+    <div class="box"><b>2. Je mets en ligne</b>Prix annoncé + statut « En ligne ».</div>
+    <div class="box"><b>3. C'est vendu</b>Statut « Vendu », date et prix. Marge et jours se calculent seuls.</div>
+  </div>
+  <div class="box"><b>🏷️ Organise ton stock</b>Donne un numéro à chaque article (le même que dans le tableur) et écris-le sur une étiquette ou un sachet. Range par catégorie dans des boîtes. Quand ça vend, tu retrouves l'article en 10 secondes.</div>
+  <div class="box"><b>📊 Les autres onglets</b>« Tableau de bord » : tes chiffres mois par mois et tes seuils. « Sources » : où tu gagnes le plus. « Calculateur » : ton prix de vente conseillé en une seconde. Fonctionne dans Excel, Google Sheets et LibreOffice.</div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>2</span></div>
+</section>
+
+<!-- 3. REGLE X3 -->
+<section class="page">
+  <span class="kicker">La base</span>
+  <h2>La règle <em>du ×3</em></h2>
+  <p class="lead">Avant d'acheter, une seule question : « Est-ce que je peux le revendre <b>au moins 3 fois</b> ce qu'il me coûte ? » Si non, tu le laisses.</p>
+  <div class="calc">
+    <div><div class="lab">Coût (achat + frais)</div><div class="big">4 €</div></div>
+    <div><div class="lab">× 3</div><div class="big">=</div></div>
+    <div><div class="lab">Prix de vente visé</div><div class="big" style="color:var(--acc)">12 €</div></div>
+  </div>
+  <h3>Pourquoi ×3 et pas ×1,5 ?</h3>
+  <ul>
+    <li>Une partie de ton stock ne se vendra pas, ou à prix cassé : les bonnes ventes doivent payer les mauvaises.</li>
+    <li>Ton temps compte : photos, annonce, messages, emballage, dépôt du colis.</li>
+    <li>Les acheteurs négocient : annonce un peu plus haut pour garder ta marge après une offre.</li>
+  </ul>
+  <h3>Mon calculateur papier</h3>
+  <table class="g" data-rows="17"><tr><th>Article</th><th style="width:15%">Achat</th><th style="width:15%">Frais</th><th style="width:15%">Coût</th><th style="width:16%">× 3 = prix visé</th><th style="width:15%">Plancher × 2</th></tr></table>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>3</span></div>
+</section>
+
+<!-- 4. SOURCING -->
+<section class="page">
+  <span class="kicker">Sur le terrain</span>
+  <h2>Checklist <em>sourcing</em></h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">✓ Ce qui se revend bien</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Marques connues en bon état (sport, jean, outdoor)</li>
+        <li><span class="chk"></span>Baskets propres, semelle peu usée</li>
+        <li><span class="chk"></span>Vestes et manteaux (surtout en automne)</li>
+        <li><span class="chk"></span>Vintage : années 80-90, sweats, vestes de sport</li>
+        <li><span class="chk"></span>Vêtements enfants en lot de même taille</li>
+        <li><span class="chk"></span>Articles neufs avec étiquette</li>
+        <li><span class="chk"></span>Jeux, livres et objets de collection complets</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">✗ Ce que je laisse</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Taches, trous, bouloches, odeurs</li>
+        <li><span class="chk"></span>Fermeture éclair cassée (sauf si je sais réparer)</li>
+        <li><span class="chk"></span>Fast fashion sans marque</li>
+        <li><span class="chk"></span>Tailles très rares sans demande</li>
+        <li><span class="chk"></span>Contrefaçons (interdit à la vente !)</li>
+        <li><span class="chk"></span>Tout ce qui ne passe pas le ×3</li>
+        <li><span class="chk"></span>Ce que je ne saurais pas décrire</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Avant de payer : les 5 vérifications</h3>
+  <ol>
+    <li><b>Étiquette</b> : marque, taille, composition lisibles ?</li>
+    <li><b>Lumière</b> : regarde l'article à la lumière du jour, dedans et dehors.</li>
+    <li><b>Prix de revente</b> : cherche l'article dans Vinted, filtre « Vendu » si possible, regarde les prix réels.</li>
+    <li><b>Saison</b> : est-ce que ça se vend maintenant, ou dois-je stocker 6 mois ?</li>
+    <li><b>Négociation</b> : sur un lot, propose toujours un prix global.</li>
+  </ol>
+  <h3>Mes bons spots</h3>
+  <table class="g" data-rows="8"><tr><th style="width:30%">Lieu</th><th style="width:20%">Jour / horaire</th><th>Ce que j'y trouve</th><th style="width:10%">Note /5</th></tr></table>
+  <div class="box"><b>💡 Le bon moment</b>Arrive tôt aux vide-greniers pour le choix, ou en fin de journée pour négocier : les vendeurs préfèrent vendre que remballer.</div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>4</span></div>
+</section>
+
+<!-- 5. FICHE TERRAIN -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Fiche terrain · à imprimer</span><h2 style="margin:0">Mes achats <em>du jour</em></h2></div></div>
+  <div class="grid3" style="margin-bottom:4mm">
+    <div class="card"><div class="lab">Date</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Lieu / source</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Budget du jour</div><div class="line"></div></div>
+  </div>
+  <table class="g" data-rows="24" data-tot="Total dépensé"><tr><th style="width:6%">#</th><th>Article / marque</th><th style="width:10%">Taille</th><th style="width:13%">Payé</th><th style="width:17%">Prix visé (×3)</th><th style="width:7%">✓</th></tr></table>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>5</span></div>
+</section>
+
+<!-- 6. INVENTAIRE -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Inventaire · à imprimer</span><h2 style="margin:0">Mon <em>stock</em></h2></div><div class="lab">Page n° ______</div></div>
+  <table class="g" data-rows="28" style="font-size:8.5pt"><tr><th style="width:6%">N°</th><th>Article</th><th style="width:12%">Source</th><th style="width:11%">Acheté le</th><th style="width:10%">Coût</th><th style="width:11%">Annoncé</th><th style="width:13%">Statut</th></tr></table>
+  <p style="font-size:8pt;color:#8a90a0;margin-top:2mm">Statut : S = en stock · L = en ligne · R = réservé · V = vendu. Reporte le n° sur une étiquette ou un sachet pour retrouver l'article.</p>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>6</span></div>
+</section>
+
+<!-- 7. ANNONCE PARFAITE -->
+<section class="page">
+  <span class="kicker">Mise en ligne</span>
+  <h2>Checklist de <em>l'annonce parfaite</em></h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">📸 Photos</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Lumière du jour, près d'une fenêtre</li>
+        <li><span class="chk"></span>Fond neutre et propre (mur, drap uni)</li>
+        <li><span class="chk"></span>Article repassé ou défroissé</li>
+        <li><span class="chk"></span>1re photo : l'article entier, bien centré</li>
+        <li><span class="chk"></span>Photo de l'étiquette (marque + taille)</li>
+        <li><span class="chk"></span>Gros plan sur la matière</li>
+        <li><span class="chk"></span>Les défauts éventuels, honnêtement</li>
+        <li><span class="chk"></span>Porté ou sur cintre pour montrer la coupe</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">✍️ Texte</h3>
+      <ul class="cl">
+        <li><span class="chk"></span>Titre : type + marque + détail clé + taille</li>
+        <li><span class="chk"></span>État réel (neuf, très bon, bon…)</li>
+        <li><span class="chk"></span>Mesures à plat (aisselles, longueur)</li>
+        <li><span class="chk"></span>Matière et couleur exacte</li>
+        <li><span class="chk"></span>Mots que les acheteurs tapent (vintage, oversize…)</li>
+        <li><span class="chk"></span>Bonne catégorie et bonne taille</li>
+        <li><span class="chk"></span>Prix un peu au-dessus de mon prix visé</li>
+        <li><span class="chk"></span>Réponse rapide aux messages</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Exemple de titre</h3>
+  <table class="g ex"><tr><th style="width:50%">❌ À éviter</th><th>✅ Mieux</th></tr>
+    <tr><td>Veste bleue</td><td>Veste en jean Levi's vintage oversize · M</td></tr>
+    <tr><td>Baskets Nike</td><td>Nike Air Max 90 blanches · 42 · très bon état</td></tr>
+    <tr><td>Pull</td><td>Pull laine col roulé beige · Zara · L</td></tr>
+  </table>
+  <h3>Mes mots-clés qui font vendre</h3>
+  <table class="g" data-rows="9"><tr><th style="width:30%">Catégorie</th><th>Mots-clés qui marchent pour moi</th></tr></table>
+  <div class="box"><b>📦 Expédition</b>Prépare ton colis le jour même et dépose-le vite : une expédition rapide te donne de meilleures évaluations, et les évaluations font vendre.</div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>7</span></div>
+</section>
+
+<!-- 8. JOURNAL DES VENTES -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Journal des ventes · à imprimer</span><h2 style="margin:0">Mes <em>ventes</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <table class="g" data-rows="27" data-tot="Total du mois" style="font-size:8.5pt"><tr><th style="width:11%">Date</th><th style="width:7%">N°</th><th>Article</th><th style="width:12%">Coût</th><th style="width:12%">Vendu</th><th style="width:12%">Marge</th><th style="width:8%">×</th></tr></table>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>8</span></div>
+</section>
+
+<!-- 9. BILAN DU MOIS -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Bilan · × 12</span><h2 style="margin:0">Le bilan <em>du mois</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <div class="grid3">
+    <div class="card"><div class="lab">Articles achetés</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Argent dépensé</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Articles vendus</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Chiffre d'affaires</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Marge</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Stock restant</div><div class="line"></div></div>
+  </div>
+  <div class="grid2 fill" style="margin-top:5mm;grid-template-rows:1fr 1fr">
+    <div class="card"><div class="lab">🏆 Ma meilleure vente</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">🐌 Ce qui ne part pas (baisser le prix ? reprendre les photos ?)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">📍 Ma meilleure source ce mois-ci</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">→ Mon objectif du mois prochain</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>9</span></div>
+</section>
+
+<!-- 10. 12 MOIS + SEUILS -->
+<section class="page">
+  <span class="kicker">Vue d'ensemble</span>
+  <h2>Mes 12 mois <em>et mes seuils</em></h2>
+  <table class="g" data-rows="12" data-first="Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre" data-tot="Total de l'année" data-h="12.5"><tr><th style="width:18%">Mois</th><th>Ventes</th><th>Cumul ventes</th><th>Chiffre d'affaires</th><th>Cumul CA</th><th>Marge</th></tr></table>
+  <div class="box" style="margin-top:5mm"><b>⚠️ Les seuils à surveiller : 30 ventes ou 2 000 € par an</b>Depuis 2023, Vinted et les autres plateformes transmettent au fisc les données des vendeurs qui dépassent l'un de ces deux seuils sur une année (règles européennes DAC7). Surveille tes colonnes « Cumul ».<br><br>Ce n'est pas un impôt automatique : vendre tes affaires personnelles reste en principe non imposable. Mais <b>acheter pour revendre est une activité commerciale</b> à déclarer. Renseigne-toi auprès des impôts (France) ou du SPF Finances (Belgique).</div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>10</span></div>
+</section>
+
+<!-- 11. OBJECTIFS -->
+<section class="page">
+  <span class="kicker">Vision</span>
+  <h2>Mes objectifs <em>de revendeur</em></h2>
+  <div class="grid2 fill" style="grid-template-rows:auto 1fr 1fr">
+    <div class="card"><div class="lab">Marge visée par mois</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Heures par semaine que j'y consacre</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Pourquoi je fais ça (projet, rêve, liberté…)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Ma niche (ce que je veux devenir expert·e à revendre)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Mes sources régulières (jours, lieux)</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Étapes : 10 ventes → 50 ventes → 100 ventes</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · KIT DU REVENDEUR</span><span>11</span></div>
+</section>
+
+<script>
+document.querySelectorAll('table.g[data-rows]').forEach(t => {
+  const n = +t.dataset.rows, cols = t.rows[0].cells.length, h = t.dataset.h;
+  const first = (t.dataset.first || '').split(',');
+  for (let i = 0; i < n; i++) { const tr = t.insertRow(); if (h) tr.style.height = h + 'mm'; for (let c = 0; c < cols; c++) { const td = tr.insertCell(); if (c === 0 && first[i]) td.textContent = first[i]; } }
+  if (t.dataset.tot) { const tr = t.insertRow(); tr.className = 'tot'; const f = tr.insertCell(); f.textContent = t.dataset.tot; f.colSpan = 2; for (let c = 2; c < cols; c++) tr.insertCell(); }
+});
+</script>
+<style>.cl { list-style: none; margin-left: 0; } .cl li { margin-bottom: 2.2mm; }</style>
+</body></html>

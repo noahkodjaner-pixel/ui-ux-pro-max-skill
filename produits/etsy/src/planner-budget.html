@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Planner Budget</title>
+<link rel="stylesheet" href="etsy.css">
+<style>
+:root { --main: #1f3d36; --acc: #c9892b; --acc2: #c9892b; --soft: #f6f1e7; --line: #e2dccf; --ink: #2a2f3a; }
+.cover { background: #f6f1e7; padding: 0; }
+.cover .in { position: absolute; inset: 0; padding: 26mm 20mm; display: flex; flex-direction: column; }
+.cover h1 { font-size: 64pt; margin: 8mm 0 6mm; }
+.cover .sub { font-size: 13pt; color: #555c6a; max-width: 140mm; }
+.cover .blob { position: absolute; right: -75mm; bottom: -75mm; width: 190mm; height: 190mm; border-radius: 50%; background: #1f3d36; }
+.cover .blob2 { position: absolute; right: 22mm; bottom: 62mm; width: 46mm; height: 46mm; border-radius: 50%; background: #c9892b; }
+.cover .list { margin-top: 12mm; max-width: 120mm; position: relative; z-index: 2; color: #1f3d36; font-size: 11.5pt; line-height: 1.9; }
+.cover .list b { color: #c9892b; }
+.cover .brand { position: absolute; right: 20mm; bottom: 18mm; color: #f6f1e7; z-index: 2; font-weight: 700; letter-spacing: 3px; font-size: 9pt; }
+.toc { list-style: none; margin: 0; }
+.toc li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dotted #cfc7b6; padding: 1.9mm 0; font-size: 10.5pt; }
+.toc li > span:last-child { color: var(--acc); font-weight: 700; }
+.rule { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 3mm 0 5mm; }
+.rule div { border-radius: 4mm; padding: 5mm 4mm; color: #fff; }
+.rule .n { font-family: S; font-size: 38pt; line-height: 1; }
+.therm { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.6mm; margin-top: 3mm; }
+.therm div { aspect-ratio: auto !important; height: 10.5mm; }
+.therm div { aspect-ratio: 1; border: 1.3px solid var(--line); border-radius: 2mm; display: flex; align-items: center; justify-content: center; font-size: 7.5pt; color: #a3a8b3; }
+.weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 5mm; font-size: 8.6pt; }
+.weeks div { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); height: 11.5mm; }
+.weeks .w { color: #8a90a0; width: 12mm; } .weeks .m { font-weight: 700; color: var(--main); flex: 1; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.2mm; }
+.cal div { aspect-ratio: 1; border: 1.3px solid var(--line); border-radius: 2.5mm; padding: 1.5mm; font-size: 8pt; color: #a3a8b3; }
+.cal .d { aspect-ratio: auto; border: none; text-align: center; font-weight: 700; color: var(--main); padding: 0; }
+.env { border: 1.4px solid var(--line); border-radius: 4mm; overflow: hidden; display: flex; flex-direction: column; }
+.env .t { background: var(--soft); padding: 2.5mm 3.5mm; display: flex; justify-content: space-between; font-weight: 700; color: var(--main); font-size: 9.5pt; }
+.env .t span:last-child { color: #8a90a0; font-weight: 400; font-size: 8pt; }
+.env .l { border-bottom: 1px solid var(--line); height: 6.8mm; margin: 0 3.5mm; font-size: 7.5pt; color: #b5b9c2; display: flex; align-items: flex-end; justify-content: space-between; }
+.env .l:last-child { border: none; font-weight: 700; color: var(--main); }
+.mood { display: flex; gap: 4mm; font-size: 16pt; }
+</style></head><body>
+
+<!-- 1. COUVERTURE -->
+<section class="page cover"><div class="blob"></div><div class="blob2"></div>
+  <div class="in">
+    <span class="kicker">Planner à imprimer · non daté</span>
+    <h1>Mon budget,<br><em>enfin</em> sous<br>contrôle.</h1>
+    <p class="sub">Le planner budget simple pour savoir où part ton argent, épargner chaque mois et rembourser tes dettes, sans te prendre la tête.</p>
+    <div class="list">
+      <b>✓</b> Méthode 50/30/20 et enveloppes expliquées<br>
+      <b>✓</b> Budget mensuel, suivi des dépenses, abonnements<br>
+      <b>✓</b> Épargne, défi 52 semaines, dettes, fonds d'urgence<br>
+      <b>✓</b> Bonus : version tableur qui calcule tout seul
+    </div>
+  </div>
+  <div class="brand">LE FILON</div>
+</section>
+
+<!-- 2. MODE D'EMPLOI -->
+<section class="page">
+  <span class="kicker">Bienvenue</span>
+  <h2>Comment utiliser <em>ce planner</em></h2>
+  <p class="lead">Ce planner n'est pas daté : tu peux commencer n'importe quel mois. Imprime-le une fois en entier, puis réimprime chaque mois les pages marquées <span class="pill">× 12</span>.</p>
+  <ol class="toc">
+    <li><span>La méthode en 5 minutes</span><span>3</span></li>
+    <li><span>Mes objectifs de l'année</span><span>4</span></li>
+    <li><span>Vue d'ensemble des 12 mois</span><span>5</span></li>
+    <li><span>Budget du mois <span class="pill">× 12</span></span><span>6</span></li>
+    <li><span>Suivi des dépenses <span class="pill">× 12</span></span><span>7</span></li>
+    <li><span>Mes enveloppes <span class="pill">× 12</span></span><span>8</span></li>
+    <li><span>Abonnements et prélèvements</span><span>9</span></li>
+    <li><span>Dépenses de l'année à anticiper</span><span>10</span></li>
+    <li><span>Fonds d'urgence et objectif d'épargne</span><span>11</span></li>
+    <li><span>Défi 52 semaines</span><span>12</span></li>
+    <li><span>Plan de remboursement des dettes</span><span>13</span></li>
+    <li><span>Calendrier « zéro dépense » <span class="pill">× 12</span></span><span>14</span></li>
+    <li><span>Bilan du mois <span class="pill">× 12</span></span><span>15</span></li>
+  </ol>
+  <div class="grid2" style="margin-top:6mm">
+    <div class="box"><b>🖨️ Impression</b>Format A4. Choisis « Ajuster à la page » pour le format US Letter. Pour économiser l'encre, imprime en mode brouillon : tout reste lisible.</div>
+    <div class="box"><b>📱 Sur tablette</b>Ouvre le PDF dans GoodNotes, Notability ou Xodo et écris directement dessus avec ton stylet.</div>
+  </div>
+  <div class="box"><b>⏱️ Le rituel qui change tout : 15 minutes, une fois par semaine</b>Choisis un moment fixe (le dimanche soir, par exemple). Reporte tes dépenses de la semaine, regarde ce qu'il reste dans chaque enveloppe, ajuste la semaine suivante. C'est tout.</div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>2</span></div>
+</section>
+
+<!-- 3. METHODE -->
+<section class="page">
+  <span class="kicker">La méthode</span>
+  <h2>Ton budget en <em>5 minutes</em></h2>
+  <h3>1. La règle 50 / 30 / 20</h3>
+  <p>Partage ton revenu net du mois en trois parts. C'est un point de départ, pas une loi : adapte les pourcentages à ta situation.</p>
+  <div class="rule">
+    <div style="background:#1f3d36"><div class="n">50 %</div><b>Besoins</b><br><small>Loyer, courses, énergie, transport, assurances</small></div>
+    <div style="background:#c9892b"><div class="n">30 %</div><b>Envies</b><br><small>Restos, sorties, shopping, abonnements</small></div>
+    <div style="background:#6b8f7f"><div class="n">20 %</div><b>Épargne & dettes</b><br><small>Fonds d'urgence, projets, remboursements</small></div>
+  </div>
+  <div class="box"><b>Exemple avec 1 800 € nets</b>900 € pour les besoins · 540 € pour les envies · 360 € pour l'épargne et les dettes. Si ton loyer seul dépasse 50 %, réduis la part « envies » d'abord.</div>
+  <h3>2. Paie-toi en premier</h3>
+  <p>Le jour où ton salaire arrive, programme un <b>virement automatique</b> vers ton compte épargne. Ce qui n'est pas sur ton compte courant ne se dépense pas.</p>
+  <h3>3. Les enveloppes</h3>
+  <p>Donne un montant fixe à chaque dépense variable (courses, sorties, carburant…). Quand l'enveloppe est vide, tu arrêtes jusqu'au mois suivant. Tu peux le faire en liquide, avec des sous-comptes bancaires ou simplement sur la page 8.</p>
+  <h3>4. Le fonds d'urgence</h3>
+  <p>Avant d'investir ou de te faire plaisir avec l'épargne, mets de côté <b>3 mois de dépenses essentielles</b>. Il t'évite de reprendre un crédit au premier imprévu (voiture, frigo, dentiste…).</p>
+  <h3>5. Les dettes : la boule de neige</h3>
+  <p>Paie le minimum partout, et mets tout le surplus sur la <b>plus petite dette</b>. Quand elle est soldée, son montant s'ajoute à la suivante. Chaque victoire te motive pour la suivante.</p>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>3</span></div>
+</section>
+
+<!-- 4. OBJECTIFS -->
+<section class="page">
+  <span class="kicker">Vision</span>
+  <h2>Mes objectifs <em>de l'année</em></h2>
+  <div class="grid2 fill" style="grid-template-rows:1fr 1fr 1fr">
+    <div class="card"><div class="lab">Objectif n°1</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Montant · Date</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Objectif n°2</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Montant · Date</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Objectif n°3</div><div class="line"></div><div class="line"></div><div class="lab" style="margin-top:4mm">Montant · Date</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Pourquoi c'est important pour moi</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Les habitudes que j'arrête</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Les habitudes que je commence</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>4</span></div>
+</section>
+
+<!-- 5. VUE ANNUELLE -->
+<section class="page">
+  <span class="kicker">Vue d'ensemble</span>
+  <h2>Mes 12 <em>mois</em></h2>
+  <table class="g" data-rows="12" data-first="Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre" data-tot="Total de l'année" data-h="11" style="font-size:9.5pt">
+    <tr><th style="width:22%">Mois</th><th>Revenus</th><th>Dépenses</th><th>Épargné</th><th>Reste</th><th style="width:12%">Objectif ✓</th></tr>
+  </table>
+  <div class="grid2" style="margin-top:7mm">
+    <div class="card"><div class="lab">Mon meilleur mois et pourquoi</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Ce que je ferai mieux l'an prochain</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>5</span></div>
+</section>
+
+<!-- 6. BUDGET DU MOIS -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Budget du mois · × 12</span><h2 style="margin:0">Mois de <span style="display:inline-block;width:55mm;border-bottom:1.3px solid var(--line)"></span></h2></div></div>
+  <div class="grid2">
+    <div>
+      <table class="g" data-rows="6" data-h="8.2" data-tot="Total revenus"><tr><th>Revenus</th><th style="width:30%">Prévu</th><th style="width:30%">Réel</th></tr></table>
+      <table class="g" data-rows="12" data-h="8.2" data-first="Loyer / crédit,Énergie,Eau,Assurances,Téléphone / internet,Transport,,,," data-tot="Total fixes" style="margin-top:4mm"><tr><th>Charges fixes</th><th style="width:30%">Prévu</th><th style="width:30%">Réel</th></tr></table>
+    </div>
+    <div>
+      <table class="g" data-rows="13" data-h="8.2" data-first="Courses,Carburant,Sorties / restos,Shopping,Santé,Cadeaux,," data-tot="Total variables"><tr><th>Dépenses variables</th><th style="width:30%">Prévu</th><th style="width:30%">Réel</th></tr></table>
+      <table class="g" data-rows="6" data-h="8.2" data-first="Fonds d'urgence,Projet,Remboursement dette,," data-tot="Total épargne" style="margin-top:4mm"><tr><th>Épargne & dettes</th><th style="width:30%">Prévu</th><th style="width:30%">Réel</th></tr></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:5mm;background:var(--soft);border:none">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;text-align:center">
+      <div><div class="lab">Revenus</div><div class="line"></div></div>
+      <div><div class="lab">− Dépenses</div><div class="line"></div></div>
+      <div><div class="lab">− Épargne</div><div class="line"></div></div>
+      <div><div class="lab" style="color:var(--acc)">= Reste</div><div class="line"></div></div>
+    </div>
+  </div>
+  <p style="font-size:8.5pt;color:#8a90a0;margin-top:3mm">Objectif : un « Reste » à 0 € en prévision. Chaque euro a un rôle avant que le mois commence.</p>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>6</span></div>
+</section>
+
+<!-- 7. SUIVI DES DEPENSES -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Suivi des dépenses · × 12</span><h2 style="margin:0">Où part <em>mon argent</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <table class="g" data-rows="29"><tr><th style="width:13%">Date</th><th>Description</th><th style="width:24%">Catégorie</th><th style="width:16%">Montant</th><th style="width:8%">✓</th></tr></table>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>7</span></div>
+</section>
+
+<!-- 8. ENVELOPPES -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Méthode des enveloppes · × 12</span><h2 style="margin:0">Mes <em>enveloppes</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <div class="grid2 fill" id="envs" style="grid-template-rows:repeat(3,1fr)"></div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>8</span></div>
+</section>
+
+<!-- 9. ABONNEMENTS -->
+<section class="page">
+  <span class="kicker">Prélèvements</span>
+  <h2>Mes abonnements <em>et prélèvements</em></h2>
+  <p class="lead">Liste tout ce qui sort automatiquement de ton compte. La plupart des gens découvrent 20 à 50 € par mois d'abonnements oubliés.</p>
+  <table class="g" data-rows="23" data-tot="Total par mois"><tr><th>Abonnement</th><th style="width:14%">Jour</th><th style="width:16%">Montant / mois</th><th style="width:16%">Par an</th><th style="width:18%">Je garde ? ✓ / ✗</th></tr></table>
+  <div class="box" style="margin-top:5mm"><b>💡 Astuce</b>Pour chaque ligne, demande-toi : « Si je n'étais pas abonné(e), je m'abonnerais aujourd'hui ? » Si la réponse est non, résilie.</div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>9</span></div>
+</section>
+
+<!-- 10. DEPENSES ANNUELLES -->
+<section class="page">
+  <span class="kicker">Anticiper</span>
+  <h2>Les dépenses de l'année <em>à anticiper</em></h2>
+  <p class="lead">Les « imprévus » qui reviennent chaque année ne sont pas des imprévus. Divise leur coût par 12 et mets ce montant de côté chaque mois.</p>
+  <table class="g" data-rows="21" data-first="Assurance voiture,Entretien / contrôle technique,Taxes et impôts,Rentrée scolaire,Cadeaux de fin d'année,Vacances,Anniversaires,Vêtements,Santé (lunettes, dentiste),,,,," data-tot="Total à mettre de côté"><tr><th>Dépense</th><th style="width:16%">Mois</th><th style="width:18%">Coût total</th><th style="width:18%">÷ 12 = par mois</th></tr></table>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>10</span></div>
+</section>
+
+<!-- 11. FONDS D'URGENCE + EPARGNE -->
+<section class="page">
+  <span class="kicker">Épargne</span>
+  <h2>Mon fonds d'urgence <em>& mon objectif</em></h2>
+  <div class="grid2">
+    <div class="card"><div class="lab">Mes dépenses essentielles / mois</div><div class="line"></div><div class="lab" style="margin-top:4mm">× 3 mois = mon fonds d'urgence</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Mon objectif d'épargne</div><div class="line"></div><div class="lab" style="margin-top:4mm">Montant total · Pour quand ?</div><div class="line"></div></div>
+  </div>
+  <h3 style="margin-top:7mm">Colorie une case à chaque fois que tu épargnes 1 % de ton objectif</h3>
+  <div class="therm" id="therm"></div>
+  <h3 style="margin-top:7mm">Mes versements</h3>
+  <table class="g" data-rows="6"><tr><th style="width:22%">Date</th><th>Versé</th><th style="width:30%">Total épargné</th></tr></table>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>11</span></div>
+</section>
+
+<!-- 12. DEFI 52 SEMAINES -->
+<section class="page">
+  <span class="kicker">Défi</span>
+  <h2>Le défi des <em>52 semaines</em></h2>
+  <p class="lead">Semaine 1 tu mets 1 € de côté, semaine 2 tu mets 2 €… semaine 52 tu mets 52 €. À la fin : <b>1 378 €</b> épargnés sans y penser. Coche chaque semaine.</p>
+  <div class="weeks" id="weeks"></div>
+  <p style="font-size:8.5pt;color:#8a90a0;margin-top:4mm">Version « difficile en décembre » ? Fais le défi à l'envers : commence à 52 € en janvier, quand la motivation est la plus forte.</p>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>12</span></div>
+</section>
+
+<!-- 13. DETTES -->
+<section class="page">
+  <span class="kicker">Dettes</span>
+  <h2>Mon plan <em>boule de neige</em></h2>
+  <p class="lead">Classe tes dettes de la plus petite à la plus grande. Paie le minimum partout, et tout le reste sur la première ligne.</p>
+  <table class="g" data-rows="8"><tr><th style="width:6%">#</th><th>Crédit / dette</th><th style="width:16%">Reste dû</th><th style="width:13%">Taux</th><th style="width:16%">Minimum / mois</th><th style="width:15%">Soldée le</th></tr></table>
+  <h3 style="margin-top:6mm">Suivi des remboursements</h3>
+  <table class="g" data-rows="17"><tr><th style="width:18%">Date</th><th>Dette</th><th style="width:20%">Montant payé</th><th style="width:20%">Nouveau solde</th></tr></table>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>13</span></div>
+</section>
+
+<!-- 14. ZERO DEPENSE -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Défi du mois · × 12</span><h2 style="margin:0">Calendrier <em>zéro dépense</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <p class="lead">Colorie chaque jour où tu n'as rien dépensé en dehors des charges fixes. Objectif : battre ton record du mois dernier.</p>
+  <div class="cal" id="cal"></div>
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card"><div class="lab">Jours sans dépense</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Mon record</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Argent économisé</div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>14</span></div>
+</section>
+
+<!-- 15. BILAN -->
+<section class="page">
+  <div class="head"><div><span class="kicker">Bilan · × 12</span><h2 style="margin:0">Le bilan <em>du mois</em></h2></div><div class="lab">Mois : ____________</div></div>
+  <div class="grid3">
+    <div class="card"><div class="lab">Revenus</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Dépenses</div><div class="line"></div></div>
+    <div class="card"><div class="lab">Épargné</div><div class="line"></div></div>
+  </div>
+  <div class="grid2 fill" style="margin-top:5mm;grid-template-rows:1fr 1fr">
+    <div class="card"><div class="lab">✓ Ce qui a bien marché</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">✗ Où j'ai dépassé</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">→ Ce que je change le mois prochain</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div class="card"><div class="lab">Mon humeur financière ce mois-ci</div><div class="mood" style="margin-top:5mm">😣 😕 😐 🙂 😄</div><div class="lab" style="margin-top:6mm">Ma petite victoire</div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span>LE FILON · PLANNER BUDGET</span><span>15</span></div>
+</section>
+
+<script>
+document.querySelectorAll('table.g[data-rows]').forEach(t => {
+  const n = +t.dataset.rows, cols = t.rows[0].cells.length;
+  const first = (t.dataset.first || '').split(',');
+  const h = t.dataset.h;
+  for (let i = 0; i < n; i++) { const tr = t.insertRow(); if (h) tr.style.height = h + 'mm'; for (let c = 0; c < cols; c++) { const td = tr.insertCell(); if (c === 0 && first[i]) td.textContent = first[i]; } }
+  if (t.dataset.tot) { const tr = t.insertRow(); tr.className = 'tot'; for (let c = 0; c < cols; c++) tr.insertCell().textContent = c === 0 ? t.dataset.tot : ''; }
+});
+const env = document.getElementById('envs');
+['Courses', 'Sorties & restos', 'Carburant / transport', 'Shopping', 'Cadeaux', 'Imprévus'].forEach(n => {
+  env.insertAdjacentHTML('beforeend', `<div class="env"><div class="t"><span>${n}</span><span>Budget : ________ €</span></div>${'<div class="l"><span>date · dépense</span><span>reste</span></div>'.repeat(6)}<div class="l"><span>Reste à la fin du mois</span><span>€</span></div></div>`);
+});
+const th = document.getElementById('therm'); for (let i = 1; i <= 100; i++) th.insertAdjacentHTML('beforeend', `<div>${i}</div>`);
+const w = document.getElementById('weeks'); let tot = 0;
+for (let i = 1; i <= 52; i++) { tot += i; w.insertAdjacentHTML('beforeend', `<div><span class="w">S${i}</span><span class="m">${i} €</span><span style="color:#a3a8b3;font-size:7.5pt;margin-right:2mm">${tot} €</span><span class="chk"></span></div>`); }
+const cal = document.getElementById('cal');
+['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(d => cal.insertAdjacentHTML('beforeend', `<div class="d">${d}</div>`));
+for (let i = 0; i < 42; i++) cal.insertAdjacentHTML('beforeend', '<div></div>');
+</script>
+</body></html>
