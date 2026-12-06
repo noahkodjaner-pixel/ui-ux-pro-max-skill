@@ -1,5 +1,6 @@
 # Bande son : voix off + rythmique synthétique + bruitages, mixés en audio/mix.wav (44,1 kHz stéréo)
-import json, subprocess, wave, numpy as np
+import json, os, subprocess, wave, numpy as np
+SANS_VOIX = os.environ.get('SANSVOIX') == '1'  # SANSVOIX=1 : même musique et bruitages, sans voix off -> mix-sans-voix.wav
 SR, DUR = 44100, 30.0
 N = int(SR * DUR)
 VOIX = {"hook": 0.25, "brand": 3.75, "cv": 7.85, "vinted": 13.95, "pro": 20.15, "cta": 25.25}
@@ -17,6 +18,7 @@ voice = np.zeros(N, np.float32); active = np.zeros(N, np.float32)
 for k, t in VOIX.items():
     v = load(f"audio/{k}.wav"); i = int(t * SR)
     voice[i:i + len(v)] += v[:N - i]; active[i:i + len(v)] = 1
+if SANS_VOIX: voice[:] = 0; active[:] = 0
 
 def env_exp(n, tau): return np.exp(-np.arange(n) / (tau * SR))
 def add(buf, t, sig, gain=1.0):
@@ -81,6 +83,6 @@ mix = np.tanh(mix * 1.1) * .89
 st = np.stack([mix, mix], 1)
 st[:, 0] += (music * mus_gain * .08 * np.sin(t_all * 1.3)).astype(np.float32) * fade  # léger élargissement stéréo
 pcm = (np.clip(st, -1, 1) * 32767).astype(np.int16)
-with wave.open("audio/mix.wav", "wb") as w:
+with wave.open("audio/mix-sans-voix.wav" if SANS_VOIX else "audio/mix.wav", "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 print("ok, crête", float(np.abs(mix).max()))

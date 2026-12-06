@@ -1,6 +1,7 @@
 # Bande son de chaque vidéo : voix off + nappe et rythmique discrètes + whoosh sur les coupes + impact sur la carte de fin.
 # Usage : python3 son.py   (lit les temps dans scenarios.js via node)
-import json, subprocess, wave, numpy as np
+import json, os, subprocess, wave, numpy as np
+SANS_VOIX = os.environ.get('SANSVOIX') == '1'  # SANSVOIX=1 : même musique et bruitages, sans voix off -> mix-sans-voix.wav
 SR = 44100
 cfg = json.loads(subprocess.run(["node", "-e", "const s=require('./scenarios');const o={};for(const k in s)o[k]={d:s[k].duration,v:s[k].voix,c:s[k].cuts,e:s[k].scenes.find(x=>x.type==='end').start};console.log(JSON.stringify(o))"], capture_output=True, text=True, check=True).stdout)
 def load(path):
@@ -18,6 +19,7 @@ for name, c in cfg.items():
     voice = np.zeros(N, np.float32); active = np.zeros(N, np.float32)
     for k, t in c["v"].items():
         v = load(f"audio/{name}/{k}.wav"); i = int(t * SR); voice[i:i + len(v)] += v[:N - i]; active[i:i + len(v)] = 1
+    if SANS_VOIX: voice[:] = 0; active[:] = 0
     music = np.zeros(N, np.float32); sfx = np.zeros(N, np.float32)
     # nappe douce (accords Ré mineur – Si bémol – Fa – Do) + battement léger, plus présent sur la carte de fin
     beat = 60 / 100; bar = (t_all / (4 * beat)).astype(int) % 4
@@ -55,6 +57,6 @@ for name, c in cfg.items():
     fade = np.clip(np.minimum(t_all / .1, (DUR - t_all) / .8), 0, 1)
     mix = np.tanh((voice + music * gain + sfx * .5) * 1.1) * .89 * fade
     pcm = (np.clip(np.stack([mix, mix], 1), -1, 1) * 32767).astype(np.int16)
-    with wave.open(f"audio/{name}/mix.wav", "wb") as w:
+    with wave.open(f"audio/{name}/mix-sans-voix.wav" if SANS_VOIX else f"audio/{name}/mix.wav", "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     print(name, "ok", DUR, "s")
