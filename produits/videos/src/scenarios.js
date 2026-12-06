@@ -1,5 +1,5 @@
 // Scénarios des vidéos motion design (format TikTok 1080x1920)
-const logo = `<svg viewBox="0 0 100 100" width="230" height="230"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#F5B82E"/><stop offset="1" stop-color="#D48A0C"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#0c262b"/><path d="M18 74 L38 56 L50 64 L80 28" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 26 H82 V42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="56" r="3.2" fill="#fff" opacity=".9"/><circle cx="50" cy="64" r="3.2" fill="#fff" opacity=".9"/></svg>`;
+const logo = `<svg viewBox="0 0 100 100" width="230" height="230"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#F5B82E"/><stop offset="1" stop-color="#D48A0C"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#15183a"/><path d="M18 74 L38 56 L50 64 L80 28" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 26 H82 V42" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="56" r="3.2" fill="#fff" opacity=".9"/><circle cx="50" cy="64" r="3.2" fill="#fff" opacity=".9"/></svg>`;
 const cta = (start, end, line) => ({ start, end, last: true, html: `
   <div class="el" data-in="pop">${logo}</div><div class="gap-s"></div>
   <div class="el t-l" data-in="up" data-d=".25">Le Filon</div><div class="gap"></div>
@@ -40,7 +40,7 @@ module.exports = {
       <div class="el t-xl" data-in="up" data-d=".2"><span class="gold">3 erreurs</span> qui tuent ton CV</div><div class="gap"></div>
       <div class="el t-m" data-in="up" data-d=".8">La n°3, tout le monde la fait</div>` },
     ...[
-      ['1', '« Curriculum Vitae »', 'Le poste que tu vises'],
+      ['1', 'Juste « CV » en titre', 'Le poste que tu vises'],
       ['2', '« Dynamique et motivé »', 'Une preuve avec un chiffre'],
       ['3', 'Le même CV partout', 'Les mots-clés de l\'annonce'],
     ].map(([n, bad, good], i) => ({ start: 3.2 + i * 4, end: 7.2 + i * 4, html: `

@@ -2,10 +2,10 @@
 <html><head><meta charset="utf-8">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 1080px; height: 1920px; overflow: hidden; background: #13343b; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1024; }
 body { font-family: Inter, "Noto Color Emoji", sans-serif; color: #fff; }
 #bg { position: absolute; inset: 0; overflow: hidden; }
-.blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+.blob { position: absolute; border-radius: 50%; filter: blur(130px); opacity: .42; }
 #stage { position: absolute; inset: 0; }
 .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 110px 120px; text-align: center; }
 .el { will-change: transform, opacity; }
@@ -16,7 +16,7 @@ body { font-family: Inter, "Noto Color Emoji", sans-serif; color: #fff; }
 .gold { color: #F5B82E; }
 .gold-grad { background: linear-gradient(135deg, #FFE08A, #F5B82E 50%, #D48A0C); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .chip { display: inline-block; background: #ff6b4a; color: #fff; font-size: 44px; font-weight: 800; padding: 16px 34px; border-radius: 18px; letter-spacing: 1px; }
-.chip.gold-bg { background: #F5B82E; color: #13343b; }
+.chip.gold-bg { background: #F5B82E; color: #0d1024; }
 .card { background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.14); border-radius: 36px; padding: 44px 50px; width: 100%; text-align: left; }
 .card .bad { color: #ff8a73; } .card .good { color: #7ee0a1; }
 .strike { position: relative; display: inline-block; white-space: nowrap; }
@@ -40,7 +40,7 @@ const clamp = x => Math.max(0, Math.min(1, x));
 function setup(video) {
   window.VIDEO = video;
   const bg = document.getElementById('bg');
-  bg.innerHTML = [['#F5B82E', 700, -150, 200], ['#ff6b4a', 600, 600, 1300], ['#1f6f6a', 800, -200, 1100]]
+  bg.innerHTML = [['#7b5cff', 700, -180, 150], ['#e0457b', 560, 620, 1320], ['#2f6bff', 820, -240, 1050]]
     .map(([c, s, x, y], i) => `<div class="blob" id="b${i}" style="background:${c};width:${s}px;height:${s}px;left:${x}px;top:${y}px"></div>`).join('');
   const st = document.getElementById('stage');
   st.innerHTML = video.scenes.map((s, i) => `<div class="scene" id="s${i}">${s.html}</div>`).join('');

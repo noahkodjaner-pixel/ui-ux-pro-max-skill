@@ -35,7 +35,7 @@ Les descriptions et hashtags à coller restent ceux de `TIKTOK.md`.
 | Début | Phrase à coller |
 |---|---|
 | 0:00 | Trois erreurs qui tuent ton CV. |
-| 0:03 | Un : pas de « Curriculum Vitae » en titre. Écris le poste que tu vises. |
+| 0:03 | Un : tu mets juste « CV » en titre. Écris plutôt le poste que tu vises. |
 | 0:07 | Deux : « dynamique et motivé », ça ne prouve rien. Donne un chiffre. |
 | 0:11 | Trois : le même CV partout. Reprends les mots-clés de l'annonce. |
 | 0:15 | Le guide complet et deux modèles de CV : le lien est dans ma bio. |
